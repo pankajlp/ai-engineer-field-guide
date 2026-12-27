@@ -9,7 +9,7 @@
 /* A surveyor's field book: yellow cover, pale green pages, coloured edge tabs.
    Each part of the course owns one colour (--part). It marks the tab, the lesson header and the diagrams. */
 :root{
-  --p1:#FFC629; --p2:#86CFBD; --p3:#FF9E7D; --p4:#B7B1F2; --on-part:#14302A;
+  --p1:#FFC629; --p2:#86CFBD; --p3:#FF9E7D; --p4:#B7B1F2; --p5:#9CCBF0; --p6:#F2AFCB; --on-part:#14302A;
   --part:var(--p1);
   --bg:#F5F9F4; --surface:#FFFFFF; --sunk:#E6EFE7; --ink:#14302A; --ink-2:#3E5650; --ink-3:#5A7068;
   --line:#CFDDD2; --line-2:#93AB9D;
@@ -24,7 +24,7 @@
   --rail:276px; --col:44rem; --pad:clamp(18px,4vw,52px);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --p1:#E9B424; --p2:#74BBA9; --p3:#EC8E6E; --p4:#A49DE2; --mix:26%;
+  --p1:#E9B424; --p2:#74BBA9; --p3:#EC8E6E; --p4:#A49DE2; --p5:#86B6DC; --p6:#DE9AB7; --mix:26%;
   --bg:#13221E; --surface:#1A2C27; --sunk:#233833; --ink:#E7F0E9; --ink-2:#B9CAC0; --ink-3:#93A99E;
   --line:#30473F; --line-2:#587368;
   --accent:#A9C3FF; --accent-ink:#13221E; --accent-soft:color-mix(in srgb,var(--part) 26%,var(--surface));
@@ -33,7 +33,7 @@
   --code-bg:#0F1B18; --code-ink:#E2ECE5; --code-dim:#9DB1A7; --code-kw:#9DBBFF; --code-str:#9AD9A6; --code-num:#F6B27F; --code-fn:#D9AEEE; --code-com:#8BA196; --code-op:#B9CAC0;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --p1:#E9B424; --p2:#74BBA9; --p3:#EC8E6E; --p4:#A49DE2; --mix:26%;
+  --p1:#E9B424; --p2:#74BBA9; --p3:#EC8E6E; --p4:#A49DE2; --p5:#86B6DC; --p6:#DE9AB7; --mix:26%;
   --bg:#13221E; --surface:#1A2C27; --sunk:#233833; --ink:#E7F0E9; --ink-2:#B9CAC0; --ink-3:#93A99E;
   --line:#30473F; --line-2:#587368;
   --accent:#A9C3FF; --accent-ink:#13221E; --accent-soft:color-mix(in srgb,var(--part) 26%,var(--surface));
@@ -41,7 +41,7 @@
   --ok:#74CC97; --ok-soft:#1D4631; --bad:#F39A90; --bad-soft:#4E2A27; --grid:rgba(190,230,210,.055);
   --code-bg:#0F1B18; --code-ink:#E2ECE5; --code-dim:#9DB1A7; --code-kw:#9DBBFF; --code-str:#9AD9A6; --code-num:#F6B27F; --code-fn:#D9AEEE; --code-com:#8BA196; --code-op:#B9CAC0;
   color-scheme:dark}
-[data-part="1"]{--part:var(--p1)} [data-part="2"]{--part:var(--p2)} [data-part="3"]{--part:var(--p3)} [data-part="4"]{--part:var(--p4)}
+[data-part="1"]{--part:var(--p1)} [data-part="2"]{--part:var(--p2)} [data-part="3"]{--part:var(--p3)} [data-part="4"]{--part:var(--p4)} [data-part="5"]{--part:var(--p5)} [data-part="6"]{--part:var(--p6)}
 [data-part]{--accent-soft:color-mix(in srgb,var(--part) var(--mix,34%),var(--surface))}
 
 *{box-sizing:border-box}
@@ -403,11 +403,11 @@ textarea.inp{font:15px/1.55 var(--f-mono);resize:vertical}
 .prose textarea.inp{font:17px/1.5 var(--f-body);margin-bottom:20px}
 .push{border-top:1px solid var(--line-2);scroll-margin-top:20px}
 .push[open]{border-top:2px solid var(--ink)}
-.push summary{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;gap:13px;align-items:baseline;cursor:pointer;list-style:none;padding:15px 0;font:700 20.5px/1.32 var(--f-display)}
-.push summary::-webkit-details-marker{display:none}
-.push summary::after{content:"+";font:400 25px/1 var(--f-body);justify-self:end;grid-column:3}
-.push[open] summary::after{content:"\2212"}
-.push summary:hover{background:var(--sunk)}
+.push>summary{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;gap:13px;align-items:baseline;cursor:pointer;list-style:none;padding:15px 0;font:700 20.5px/1.32 var(--f-display)}
+.push>summary::-webkit-details-marker{display:none}
+.push>summary::after{content:"+";font:400 25px/1 var(--f-body);justify-self:end;grid-column:3}
+.push[open]>summary::after{content:"\2212"}
+.push>summary:hover{background:var(--sunk)}
 .ivn{display:inline-block;min-width:28px;text-align:center;background:var(--part);color:var(--on-part);border-radius:3px;font-size:18px}
 .ans .formula{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
 .ans{padding:2px 0 16px}.ans>*:last-child{margin-bottom:0}
@@ -420,8 +420,21 @@ textarea.inp{font:15px/1.55 var(--f-mono);resize:vertical}
 .ivmore{margin:40px 0 0}.ivmore h2{font-size:23px;margin-bottom:6px}
 .ivmore ul{list-style:none;margin:0;padding:0}.ivmore li{padding:9px 0;border-top:1px solid var(--line)}
 .ivhome{display:flex;gap:16px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:40px;padding:22px 16px;border-block:2px solid var(--ink)}
+.ivhome p a{white-space:nowrap}
+.code code.language-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.cover-go{display:flex;flex-direction:column;gap:12px;align-items:stretch}.cover-go .btn{text-align:center;justify-content:center}
+.weeks{list-style:none;margin:0;padding:0;counter-reset:w}
+.weeks li{border-top:1px solid var(--line);padding:4px 0 10px}
+.weeks li>p{margin:0 0 0 32px;font-size:16px}
+.tick{display:flex;gap:13px;align-items:baseline;padding:9px 0;cursor:pointer}
+.tick input{flex:none;width:18px;height:18px;margin:0;transform:translateY(3px);accent-color:var(--ink)}
+.weeks .tick{padding-bottom:2px}.weeks .tick b{display:block}
+.weeks .tick b::before{counter-increment:w;content:"Week " counter(w) ": "}
+.wmk{width:16px;height:16px;border:2px solid var(--ink-2);border-radius:2px;align-self:center}
+.wmk.ok{background:var(--part);border-color:var(--ink)}
+.wmf{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;justify-content:space-between}
 .ivhome h2{font-size:28px}.ivhome p{margin:4px 0 0;color:var(--ink-2);max-width:40rem}
-@media (max-width:760px){.push summary{font-size:19px}.ans .formula{font-size:15.5px}.ivl .lrow{padding-inline:4px}}
+@media (max-width:760px){.push>summary{font-size:19px}.ans .formula{font-size:15.5px}.ivl .lrow{padding-inline:4px}}
 </style>
 
 <div class="topbar"><button id="menu" aria-label="Open lessons">Lessons</button><b id="tb-title">AI Engineer Field Guide</b><span id="tb-prog"></span></div>
@@ -462,11 +475,13 @@ const WIDGETS = {};            // name -> fn(el)
 const META = {};               // code key -> {pip, needs, out}: shown under the sample
 const EXTRA = {};              // lesson id -> {pre, plain, worked, mistakes, recap, ex}
 const GLOSSARY = [];           // [term, meaning, lesson id]
-const PARTS = [
-  {name:'How models work', tracks:['t-found','t-ml','t-llm']},
-  {name:'Build an app', tracks:['t-api','t-rag','t-lc']},
-  {name:'Build an agent', tracks:['t-agents','t-mcp']},
-  {name:'Improve it and ship it', tracks:['t-ft','t-eval','t-prod','t-cap']},
+const PARTS = [               // k picks the colour, --p1 to --p6
+  {k:5, name:'Start from zero', tracks:['t-zero']},
+  {k:1, name:'How models work', tracks:['t-found','t-ml','t-llm']},
+  {k:2, name:'Build an app', tracks:['t-api','t-rag','t-lc']},
+  {k:3, name:'Build an agent', tracks:['t-agents','t-mcp']},
+  {k:4, name:'Improve it and ship it', tracks:['t-ft','t-eval','t-prod','t-cap']},
+  {k:6, name:'Get your first job', tracks:['t-job']},
 ];
 const PATHS = [];              // {id, name, who, ids}
 function track(t){ COURSE.push(t); }
@@ -538,7 +553,7 @@ function flow(spec){
 /* ===== flatten ===== */
 let LESSONS=[]; const BYID={};
 function indexCourse(){
-  LESSONS=[]; COURSE.forEach((t,ti)=>{ t.part=PARTS.findIndex(p=>p.tracks.includes(t.id))+1; t.lessons.forEach((l,li)=>{ l.track=t; l.ti=ti; l.li=li; l.n=LESSONS.length; LESSONS.push(l); BYID[l.id]=l; }); });
+  LESSONS=[]; COURSE.forEach((t,ti)=>{ t.part=PARTS.find(p=>p.tracks.includes(t.id)).k; t.lessons.forEach((l,li)=>{ l.track=t; l.ti=ti; l.li=li; l.n=LESSONS.length; LESSONS.push(l); BYID[l.id]=l; }); });
 }
 
 /* ===== sidebar ===== */
@@ -553,7 +568,7 @@ function renderRail(cur){
    <a class="nav-home ${cur==='review'?'on':''}" href="#review">Review questions${due?`<span class="badge" title="due now">${due}</span>`:''}</a>
    <a class="nav-home ${cur==='glossary'?'on':''}" href="#glossary">Glossary</a>
    <a class="nav-home ${cur==='interview'?'on':''}" href="#interview" ${cur==='interview'?'aria-current="page"':''}>Interview practice</a>` +
-   PARTS.map((p,pi)=>`<div class="navpart" data-part="${pi+1}"><p>${p.name}</p>${p.tracks.map(id=>COURSE.find(t=>t.id===id)).map(t=>{
+   PARTS.map((p,pi)=>`<div class="navpart" data-part="${p.k}"><p>${p.name}</p>${p.tracks.map(id=>COURSE.find(t=>t.id===id)).map(t=>{
     const d=t.lessons.filter(l=>DONE.has(l.id)).length; const open = t.id===curT || t.id===openTrack;
     return `<div class="trk ${open?'open':''} ${d===t.lessons.length?'done':''}" data-t="${t.id}">
       <button aria-expanded="${open}"><span class="trk-name">${esc(t.title)}</span>${d?`<span class="trk-count">${d}/${t.lessons.length}</span>`:''}</button>
@@ -598,22 +613,23 @@ function renderHome(){
   const path=PATHS.find(p=>p.id===store.get('path','')), inPath=l=>!path||path.ids.includes(l.id);
   const pnext=path&&path.ids.map(i=>BYID[i]).find(l=>!DONE.has(l.id));
   const lastL=BYID[store.get('last','')];
-  const next=pnext||(lastL&&!DONE.has(lastL.id)?lastL:null)||LESSONS.find(l=>!DONE.has(l.id))||LESSONS[0];
-  const nEx=Object.values(EXTRA).filter(e=>e.ex).length, mins=ls=>ls.reduce((a,l)=>a+(l.mins||10),0);
+  const next=pnext||(lastL&&!DONE.has(lastL.id)?lastL:null)||LESSONS.find(l=>!DONE.has(l.id)&&l.track.id!=='t-zero')||LESSONS[0];
+  const nEx=Object.values(EXTRA).filter(e=>e.ex).length+Object.keys(MINI).length, mins=ls=>ls.reduce((a,l)=>a+(l.mins||10),0);
   $('#view').innerHTML=`<section class="cover"><div class="pagein">
     <h1>Learn to build with language models</h1>
-    <div class="cover-say"><p>${LESSONS.length} lessons in plain words, from your first API call to agents running in production. You try each idea in the page, then write the Python yourself in ${nEx} exercises. Free, with no account.</p>
-     <a class="btn pri" href="#${next.id}">${seen?'Continue':'Start'}: ${esc(next.title)}</a></div>
+    <div class="cover-say"><p>${LESSONS.length} lessons in plain words, from your first line of Python to agents running in production. You try each idea in the page, then write the Python yourself in ${nEx} exercises. Free, with no account.</p>
+     <div class="cover-go"><a class="btn pri" href="#${next.id}">${seen?'Continue':'Start'}: ${esc(next.title)}</a>${path&&path.id==='grad'?'':'<a class="btn" id="zero" href="#zero-plan">New to coding? Start from zero</a>'}</div></div>
     <div class="gen" id="gen"></div></div></section>
    <div class="pagein">
     <div class="sec-h"><h2 id="contents">Contents</h2><p>Read it in order, or say where you are starting from and the lessons you need will stand out.</p></div>
     <fieldset class="paths" aria-label="Where are you starting from?">${[{id:'',name:'Show everything'},...PATHS].map(p=>`<label><input type="radio" name="path" value="${p.id}" ${(path?path.id:'')===p.id?'checked':''}><span>${esc(p.name)}</span></label>`).join('')}</fieldset>
     ${path?`<p class="pathsay">${esc(path.who)} ${path.ids.length} lessons, ${hrs(mins(path.ids.map(i=>BYID[i])))}. ${path.ids.filter(i=>DONE.has(i)).length||'None'} done so far.</p>`:''}
-    ${PARTS.map((p,pi)=>{ const ts=p.tracks.map(id=>COURSE.find(t=>t.id===id)), ls=ts.flatMap(t=>t.lessons); return `<section class="part" data-part="${pi+1}"><div class="part-h"><h3>${p.name}</h3><span>${ls.length} lessons, ${hrs(mins(ls))}</span></div>
+    ${PARTS.map((p,pi)=>{ const ts=p.tracks.map(id=>COURSE.find(t=>t.id===id)), ls=ts.flatMap(t=>t.lessons); return `<section class="part" data-part="${p.k}"><div class="part-h"><h3>${p.name}</h3><span>${ls.length} lessons, ${hrs(mins(ls))}</span></div>
      ${ts.map(t=>`<div class="ctrk"><div><h4>${esc(t.title)}</h4><p>${esc(t.blurb)}</p></div><ul>${t.lessons.map(l=>`<li><a class="lrow ${DONE.has(l.id)?'ok':''} ${l===next?'nxt':''} ${inPath(l)?'':'off'}" href="#${l.id}"><span class="dot"></span><b>${esc(l.title)}</b><small>${l===next?(seen?'Continue here':'Start here'):DONE.has(l.id)?'Done':l.mins+' min'}</small></a></li>`).join('')}</ul></div>`).join('')}</section>`; }).join('')}
-    <section class="ivhome"><div><h2>Interview practice</h2><p>${IV.length} hard questions with the follow-ups that come after the first good answer, from deriving attention to a live incident.</p></div><a class="btn pri" href="#interview">Practise a question</a></section>
+    <section class="ivhome"><div><h2>Interview practice</h2><p><a href="#warmup">${WARM.length} first-job questions</a> with short answers, then ${IV.length} hard ones with the follow-ups that come after a good answer.</p></div><a class="btn pri" href="#interview">Practise a question</a></section>
    </div>`;
   renderGen($('#gen'));
+  if($('#zero')) $('#zero').onclick=()=>store.set('path','grad');
   $$('.paths input').forEach(b=>b.onchange=()=>{ store.set('path',b.value); const y=scrollY; renderHome(); scrollTo(0,y); $(`.paths input[value="${b.value}"]`).focus({preventScroll:true}); });
 }
 
@@ -646,6 +662,7 @@ function renderLesson(l){
     <nav class="lfoot">${prev?`<a  href="#${prev.id}"><small>Previous</small><b>${esc(prev.title)}</b></a>`:''}${next?`<a class="r" href="#${next.id}"><small>${pi>=0?'Next in your path':'Next'}</small><b>${esc(next.title)}</b></a>`:`<a class="r" href="#home"><small>Finished</small><b>Back to the contents</b></a>`}</nav>
    </div></div></article>`;
   hydrate($('#prose'));
+  $$('#prose [data-mini]').forEach(e=>renderExercise({id:l.id+':'+e.dataset.mini}, MINI[e.dataset.mini], e));
   if(X.ex) renderExercise(l, X.ex, $('#exr'));
   // toc
   const hs=$$('#prose h2:not(.no)'); $('#toc').innerHTML = hs.map((x,i)=>{ x.id='s'+i; return `<li><a href="#${l.id}" data-s="s${i}">${esc(x.textContent)}</a></li>`; }).join('') + (l.quiz&&l.quiz.length?`<li><a href="#${l.id}" data-s="quiz">Check yourself</a></li>`:'');
@@ -674,7 +691,7 @@ function hydrate(root){
     };
     const mt=h('div',{class:'codemeta'});
     const showMeta=k=>{ const m=META[k]; mt.hidden=!m; if(!m) return;
-      mt.innerHTML=(m.pip?`<div><b>Install</b> pip install ${esc(m.pip)}</div>`:'')+(m.needs?`<div><b>Before you run it</b> ${m.needs}</div>`:'')+(m.out?`<details open><summary>Output</summary><pre class="outp">${esc(m.out)}</pre></details>`:''); };
+      mt.innerHTML=(m.pip?`<div><b>Install</b> pip install ${esc(m.pip)}</div>`:'')+(m.needs?`<div><b>Before you run it</b> ${m.needs}${/ant auth|API_KEY/.test(m.needs)&&!k.startsWith('z_')?' No payment card? <a href="#first-app">Use a free model</a>.':''}</div>`:'')+(m.out?`<details open><summary>Output</summary><pre class="outp">${esc(m.out)}</pre></details>`:''); };
     const ttl=h('span',{class:'ttl'});
     if(keys.length>1){ const tl=h('div',{class:'row',role:'tablist'}); keys.forEach((k,i)=>{ tl.appendChild(h('button',{class:'code-tab',role:'tab',onclick:()=>show(i)},esc(labels[i]||k))); }); bar.appendChild(tl); }
     bar.appendChild(ttl);
@@ -833,6 +850,7 @@ function setupSearch(){
     const seen=new Set(gl.map(g=>g[2])); items=[...gl.map(g=>({id:g[2],g})),...items.filter(l=>!seen.has(l.id)||!gl.length)].slice(0,8);
     items=items.slice(0,6);
     items.push(...IV.map(x=>{ const t=(x.q+' '+x.setup).toLowerCase(), b=(x.id+' '+x.open+' '+x.push.flat().join(' ')).toLowerCase(); const has=(s,w)=>s.startsWith(w)||s.split(/[^a-z0-9@-]+/).some(x=>x.startsWith(w)); return [words.every(w=>has(t,w)||has(b,w))?1+words.filter(w=>has(t,w)).length*5+words.filter(w=>b.split(w).length>4).length:0,x]; }).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>({id:'interview-'+x[1].id,iv:x[1]})));
+    const wq=WARM.find(x=>words.every(w=>x[1].toLowerCase().split(/[^a-z0-9=]+/).some(t=>t.startsWith(w)))); if(wq) items.push({id:'warmup',iv:{q:esc(wq[1])}});
     sel=0; res.hidden=false;
     res.innerHTML = items.length? items.map((l,i)=>`<a href="#${l.id}" class="${i===0?'sel':''}">${l.iv?`<small>Interview question</small>${l.iv.q}`:l.g?`<small>In ${esc(BYID[l.id].title)}</small><b>${esc(l.g[0])}</b>: ${esc(l.g[1])}`:`<small>${esc(l.track.title)}</small>${esc(l.title)}`}</a>`).join('') : '<a><small>No lessons match</small>Try “rag”, “agent”, “mcp”, “lora”</a>';
   };
@@ -854,6 +872,7 @@ function route(){
   else if(id==='review'){ renderReview(); renderRail('review'); $('#tb-title').textContent='Review questions'; window.scrollTo(0,0); }
   else if(id==='glossary'){ renderGlossary(); renderRail('glossary'); $('#tb-title').textContent='Glossary'; window.scrollTo(0,0); }
   else if(id==='interview'){ renderInterview(); renderRail('interview'); $('#tb-title').textContent='Interview practice'; window.scrollTo(0,0); }
+  else if(id==='warmup'){ renderWarm(); renderRail('interview'); $('#tb-title').textContent='First-job questions'; window.scrollTo(0,0); }
   else if(id.startsWith('interview-')&&IVBY[id.slice(10)]){ renderQuestion(IVBY[id.slice(10)]); renderRail('interview'); $('#tb-title').textContent='Interview practice'; window.scrollTo(0,0); }
   else { renderHome(); renderRail(null); $('#tb-title').textContent='AI Engineer Field Guide'; window.scrollTo(0,0); }
   closeRail();
@@ -866,7 +885,7 @@ function boot(){
   $('#menu').onclick=openRail; $('#scrim').onclick=closeRail;
   $('#theme').onclick=()=>{ const r=document.documentElement; const curDark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme=curDark?'light':'dark'; store.set('theme',r.dataset.theme); };
   const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th;
-  $('#reset').onclick=()=>{ const b=$('#reset'); if(b.dataset.arm){ DONE=new Set(); QUIZ={}; BOX={}; EXOK={}; saveDone(); store.set('quiz',QUIZ); store.set('box',BOX); store.set('exok',EXOK); store.set('drafts',{}); store.set('skills',{}); IVR={}; IVN={}; store.set('iv',IVR); store.set('ivnotes',IVN); store.set('path',''); b.textContent='Reset progress'; delete b.dataset.arm; route(); toast('Progress cleared'); } else { b.dataset.arm=1; b.textContent='Click again to confirm'; setTimeout(()=>{ b.textContent='Reset progress'; delete b.dataset.arm; },3000);} };
+  $('#reset').onclick=()=>{ const b=$('#reset'); if(b.dataset.arm){ DONE=new Set(); QUIZ={}; BOX={}; EXOK={}; saveDone(); store.set('quiz',QUIZ); store.set('box',BOX); store.set('exok',EXOK); store.set('drafts',{}); store.set('skills',{}); IVR={}; IVN={}; store.set('iv',IVR); store.set('ivnotes',IVN); TICKS={}; WM={}; store.set('ticks',TICKS); store.set('warm',WM); store.set('path',''); b.textContent='Reset progress'; delete b.dataset.arm; route(); toast('Progress cleared'); } else { b.dataset.arm=1; b.textContent='Click again to confirm'; setTimeout(()=>{ b.textContent='Reset progress'; delete b.dataset.arm; },3000);} };
   window.addEventListener('hashchange',route); route();
 }
 /* ===================== WIDGETS A: math, ML, LLM internals ===================== */
@@ -1463,7 +1482,7 @@ code({
   py_env: R`# 1. isolated environment (uv is fast; "python -m venv .venv" works too)
 uv venv && source .venv/bin/activate
 
-# 2. everything tracks T1-T4 need
+# 2. everything the lessons up to "Building with LLM APIs" need
 uv pip install anthropic openai pydantic python-dotenv numpy scikit-learn
 # later tracks add more; each code block lists its own "pip install" line
 
@@ -1680,19 +1699,19 @@ track({id:'t-found', code:'T1', title:'Foundations', level:'start here', blurb:'
   <p>A machine-learning engineer trains and serves models. An AI engineer takes a model that already exists (Claude, GPT, Llama, Qwen) and turns it into a product: a support bot that answers from your docs, an agent that files tickets, a coding assistant wired into your tools.</p>
   <div data-diagram="roleMap" data-cap="AI engineers sit between model builders and product teams. Most of the work is software engineering with a probabilistic component in the middle."></div>
   <h2>What you will actually build</h2>
-  <table><thead><tr><th>Pattern</th><th>Example</th><th>Track</th></tr></thead><tbody>
-  <tr><td>Prompted feature</td><td>Summarise a call transcript into action items</td><td>T4</td></tr>
-  <tr><td>Structured extraction</td><td>Turn invoices into JSON for your database</td><td>T4</td></tr>
-  <tr><td>RAG assistant</td><td>Answer questions from 10,000 policy PDFs with citations</td><td>T5, T6</td></tr>
-  <tr><td>Agent</td><td>Research a company, draft an email, create a CRM record</td><td>T7</td></tr>
-  <tr><td>Tool integration</td><td>Expose your database to Claude Desktop via an MCP server</td><td>T8</td></tr>
-  <tr><td>Custom model</td><td>Fine-tune a 7B model to write in your company's format</td><td>T9</td></tr></tbody></table>
+  <table><thead><tr><th>Pattern</th><th>Example</th><th>Where you learn it</th></tr></thead><tbody>
+  <tr><td>Prompted feature</td><td>Summarise a call transcript into action items</td><td>Building with LLM APIs</td></tr>
+  <tr><td>Structured extraction</td><td>Turn invoices into JSON for your database</td><td>Building with LLM APIs</td></tr>
+  <tr><td>RAG assistant</td><td>Answer questions from 10,000 policy PDFs with citations</td><td>RAG &amp; vector search, LangChain</td></tr>
+  <tr><td>Agent</td><td>Research a company, draft an email, create a CRM record</td><td>AI agents</td></tr>
+  <tr><td>Tool integration</td><td>Expose your database to Claude Desktop via an MCP server</td><td>Model Context Protocol</td></tr>
+  <tr><td>Custom model</td><td>Fine-tune a 7B model to write in your company's format</td><td>Fine-tuning</td></tr></tbody></table>
   <h2>The core loop</h2>
   <p>Traditional software is deterministic: same input, same output. LLM output is probabilistic, so you can't prove correctness by reading the code. The discipline that replaces this is <strong>evaluation</strong>.</p>
-  <ol><li><strong>Prototype</strong> fast with a strong model and a simple prompt.</li><li><strong>Collect examples</strong> of real inputs and what a good answer looks like.</li><li><strong>Measure</strong> with automated evals (T10).</li><li><strong>Improve</strong> with the cheapest lever first: prompt → retrieval → tools/agents → fine-tuning.</li><li><strong>Ship and monitor</strong>: trace every call, watch cost, latency and failures (T11).</li></ol>
+  <ol><li><strong>Prototype</strong> fast with a strong model and a simple prompt.</li><li><strong>Collect examples</strong> of real inputs and what a good answer looks like.</li><li><strong>Measure</strong> with automated evals.</li><li><strong>Improve</strong> with the cheapest lever first: prompt → retrieval → tools/agents → fine-tuning.</li><li><strong>Ship and monitor</strong>: trace every call, watch cost, latency and failures.</li></ol>
   <div class="call key"><b>Key idea</b><div><p>The model is a component, not the product. Your value is in the data you feed it, the tools you give it, and the checks you put around it.</p></div></div>
   <h2>How to use this guide</h2>
-  <p>Tracks T1–T3 give you the mental models: what tokens and embeddings are, why attention matters, how sampling works. You can skim them if you have an ML background. T4 onward is hands-on: every lesson has runnable Python and a lab. The labs run in your browser and simulate the behaviour; the code blocks are what you run on your machine.</p>
+  <p>The part "How models work" gives you the mental models: what tokens and embeddings are, why attention matters, how sampling works. You can skim it if you have an ML background. New to coding? Do <a href="#zero-plan">Start from zero</a> first. From "Building with LLM APIs" on, it is hands-on: every lesson has runnable Python and a lab. The labs run in your browser and simulate the behaviour; the code blocks are what you run on your machine.</p>
   <div class="call tip"><b>Tip</b><div><p>Press <kbd>/</kbd> anywhere to search lessons. Your progress and quiz answers are saved in this browser.</p></div></div>`,
   quiz:[
    {q:'Which task is most typical for an AI engineer?',o:['Designing a new attention mechanism','Building a RAG assistant on a hosted LLM','Labelling images for a training dataset','Writing GPU kernels for faster inference'],a:1,why:'AI engineers compose existing models with data and tools. New architectures are research; kernels are ML infrastructure.'},
@@ -2386,7 +2405,7 @@ track({id:'t-api', code:'T4', title:'Building with LLM APIs', level:'core', blur
   <div data-diagram="msgRoles" data-cap="The system prompt sets behaviour. User and assistant messages alternate. You resend the whole list every call."></div>
   <p>The API has no memory. To build a chatbot, keep a list of messages and append each turn:</p>
   <div data-code="api_chat" data-title="chatbot.py"></div>
-  <div class="call warn"><b>Watch out</b><div><p>History grows every turn and you pay for all of it each time. For long chats, trim old messages, summarise them, or move facts into retrieval (T5) or memory (T7).</p></div></div>
+  <div class="call warn"><b>Watch out</b><div><p>History grows every turn and you pay for all of it each time. For long chats, trim old messages, summarise them, or move facts into retrieval or memory (T7).</p></div></div>
   <h2>Streaming</h2>
   <p>A 600-token answer can take 10+ seconds. Streaming sends tokens as they are produced over server-sent events (SSE), so users see progress in under a second.</p>
   <div data-code="api_stream" data-title="stream.py"></div>
@@ -2573,7 +2592,7 @@ track({id:'t-rag', code:'T5', title:'RAG & vector search', level:'core', blurb:'
   <tr><td>Answer relevance</td><td>Does it address the question?</td></tr>
   <tr><td>Context precision / recall</td><td>Was the retrieved context relevant and sufficient?</td></tr>
   <tr><td>Correctness</td><td>Does it match the reference answer?</td></tr></tbody></table>
-  <p>Libraries like RAGAS and DeepEval compute these with LLM judges. See T10 for building your own.</p>`,
+  <p>Libraries like RAGAS and DeepEval compute these with LLM judges. See <a href="#evals">Evaluating LLM applications</a> for building your own.</p>`,
   quiz:[
    {q:'Users search for exact SKU codes and get wrong products. What helps most?',o:['A larger embedding model','Adding keyword search','Retrieving more chunks','Longer chunk overlap'],a:1,why:'Exact identifiers are where keyword search shines.'},
    {q:'Why not use a cross-encoder for the whole corpus?',o:['It is less accurate than embeddings','It must read every pair, which is slow','It only works on short documents','It cannot be used after keyword search'],a:1,why:'Cross-encoders are precise but expensive, so they re-score a short candidate list.'},
@@ -2595,7 +2614,7 @@ track({id:'t-rag', code:'T5', title:'RAG & vector search', level:'core', blurb:'
   <tr><td>Metadata filtering / self-query</td><td>Questions contain filters: "2025 policies for India"</td></tr>
   <tr><td>Routing</td><td>Several sources: docs index, SQL database, web search</td></tr>
   <tr><td>GraphRAG</td><td>Questions about relationships across many documents ("which teams depend on service X?")</td></tr>
-  <tr><td>Agentic RAG</td><td>Multi-hop questions; the agent searches, reads, then searches again (T7)</td></tr>
+  <tr><td>Agentic RAG</td><td>Multi-hop questions; the agent searches, reads, then searches again</td></tr>
   <tr><td>Corrective RAG</td><td>Grade retrieved chunks; if poor, rewrite query or fall back to web search</td></tr></tbody></table>
   <div class="call key"><b>Long context vs RAG</b><div><p>With windows of up to 1M tokens you can sometimes skip RAG and send whole documents (with caching). It is simpler and handles cross-document reasoning well. RAG still wins on large corpora, frequently changing data, access control, cost per query and citations.</p></div></div>`,
   quiz:[
@@ -3137,7 +3156,7 @@ track({id:'t-agents', code:'T7', title:'AI agents', level:'core', blurb:'The age
   <h2>Production upgrades</h2>
   <ul><li>Parallel tool calls: models may request several tools in one turn; run them concurrently.</li>
   <li>Token budget: stop when total tokens pass a limit, not just steps.</li>
-  <li>Tracing: log every model call and tool call with timing (T10).</li>
+  <li>Tracing: log every model call and tool call with timing.</li>
   <li>Context management: summarise or drop old tool results when history gets long.</li>
   <li>Sandboxing: run code tools in a container with no network or secrets.</li></ul>`,
   quiz:[
@@ -4635,7 +4654,7 @@ addLessons('t-api','tool-calling',[
   <div data-code="vision,vision_pdf" data-labels="Photo to data,Ask about a PDF" data-title="receipt.py,pdf.py"></div>
   <h2>Send the file, or extract the text first?</h2>
   <table><thead><tr><th>You have</th><th>Do this</th></tr></thead><tbody>
-  <tr><td>A clean text PDF, thousands of pages</td><td>Extract the text and index it with RAG (T5). Much cheaper</td></tr>
+  <tr><td>A clean text PDF, thousands of pages</td><td>Extract the text and index it with RAG. Much cheaper</td></tr>
   <tr><td>Charts, forms, tables with odd layouts</td><td>Send the page, so the model sees the layout</td></tr>
   <tr><td>Scans or phone photos</td><td>Send the image, then check the values</td></tr>
   <tr><td>Legally important numbers</td><td>Either way, have code check totals and a person check the rest</td></tr></tbody></table>
@@ -5995,6 +6014,674 @@ PATHS.push(
 COURSE.forEach(t=>t.lessons.forEach(l=>{ if((EXTRA[l.id]||{}).ex) l.mins+=8; }));   // time for the exercise
 /* ===== END CONTENT 6 ===== */
 
+/* ===================== CONTENT 7: start from zero, and get the first job ===================== */
+const MINI = {};               // small exercises placed inside a lesson: key -> exercise
+track({id:'t-zero', code:'S', title:'First steps', level:'start here', blurb:'For someone who has never really coded. A plan, basic Python, SQL, Git, and a first AI app on the internet without paying anything.', lessons:[
+ {id:'zero-plan', title:'Just graduated? Start with this plan', mins:12, tags:['fresher','beginner','roadmap','job'],
+  summary:'You do not need top marks, a famous college or a paid course to begin. You do need about three months of regular work, and one thing you built yourself.',
+  goals:['Know which jobs are realistic first, and which are not','Know what you can safely skip','Have a week-by-week plan you can start today'],
+  body:`<h2>The honest picture</h2>
+  <p>Companies are hiring more people for AI work. Most of those jobs ask for experience. In India, Naukri reported AI and machine learning hiring up 20% in October and November 2026 compared with a year earlier, while hiring of freshers <a href="https://www.naukri.com/blog/naukri-jobspeak-oct-nov-2026-white-collar-hiring-steady-consumer-durables-auto-growth/" target="_blank" rel="noopener">stayed about the same</a>.</p>
+  <p>So a job titled "AI Engineer" may not be your first job. That is normal. Aim for a job <strong>near</strong> AI, do AI work inside it, and move across later.</p>
+  <table><thead><tr><th>Search for these titles</th><th>Why it can work for you</th></tr></thead><tbody>
+  <tr><td>Software trainee, associate engineer, graduate engineer trainee</td><td>These are made for freshers. Many now touch AI tools</td></tr>
+  <tr><td>Python developer intern, backend intern</td><td>The closest to AI app work. A project can get you the interview</td></tr>
+  <tr><td>AI or GenAI intern at a small company</td><td>They need someone who can build, and often care less about the college</td></tr>
+  <tr><td>Data analyst, MIS executive</td><td>Needs SQL and Excel. A good door into data work</td></tr>
+  <tr><td>QA or test engineer, technical support</td><td>You learn how real software breaks. Testing AI answers is a growing need</td></tr></tbody></table>
+  <p>Leave these for later: research scientist, "ML engineer, 3+ years", and anything asking for published papers.</p>
+  <h2>What you can skip</h2>
+  <ul><li><strong>Heavy maths.</strong> School-level averages, percentages and graphs are enough to start.</li>
+  <li><strong>A powerful laptop.</strong> The model runs on someone else's computer. 8 GB of memory is fine, and 4 GB works if you write code in a browser with <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab</a>.</li>
+  <li><strong>Expensive courses and certificates.</strong> A working project tells an employer more. Never borrow money for a "job guarantee" course.</li>
+  <li><strong>Most of this site, for now.</strong> You need about half of the lessons. The plan below picks them.</li></ul>
+  <h2>Your 12 weeks</h2>
+  <p>This assumes about 10 hours a week. If you have a job or family duties, take 20 weeks. Tick each week when its result exists, not when you have finished reading.</p>
+  <div data-widget="weekplan"></div>
+  <div class="call tip"><b>Only have a phone?</b><div><p>You can read every lesson and do the small exercises here on a phone. To build the project you will need a computer for some hours each week: a friend's, your old college lab or a cyber cafe. Keep your code on GitHub, so you can continue from any machine. Always sign out.</p></div></div>
+  <h2>When you get stuck</h2>
+  <p>You will, every week. Everyone does, including people with ten years of experience. Try this order:</p>
+  <ol><li>Read the <strong>last line</strong> of the error message. It usually names the problem.</li>
+  <li>Paste the error into an AI assistant and ask: "Explain this error simply. Don't give me the full code yet."</li>
+  <li>Type the fix yourself. Then explain to yourself why it worked.</li></ol>
+  <div class="call warn"><b>Use AI to learn, not to hide</b><div><p>If AI writes your whole project and you can't explain a line of it, the interviewer will find out in two minutes. Use it as a teacher. Before you keep any code, be able to say what each line does.</p></div></div>`,
+  quiz:[
+   {q:'You are a fresher who wants to work in AI. Which search is most useful first?',o:['Only jobs titled "AI Engineer"','Python intern and software trainee jobs too','Research scientist jobs at big companies','Only jobs that need no coding at all'],a:1,why:'Most jobs titled AI Engineer ask for experience. A nearby job gets you in, and you can move across from there.'},
+   {q:'When should you tick a week as done?',o:['When you have read the lessons','When seven days have passed','When its result exists and you can show it','When you have watched a video about it'],a:2,why:'Employers can only see results. Reading feels like progress, but it is easy to forget.'}]},
+
+ {id:'py-basics', title:'Python from zero', mins:50, tags:['python','beginner','variables','loops','functions'],
+  summary:'Python is a way of giving a computer clear instructions. Six ideas cover most of what you will read and write. You type each one here. Nothing to install.',
+  goals:['Store text, numbers and lists','Make decisions with if, and repeat work with for','Use a dictionary, the shape most AI data comes in','Write your own function'],
+  body:`<h2>1. Names for things</h2>
+  <p>A <strong>variable</strong> is a name you give to a value, so you can use it again. Text goes in quotes. Numbers don't.</p>
+  <div data-code="z_vars" data-title="names.py"></div>
+  <p>The <code>f"..."</code> form fills in values wherever you put curly brackets. You will use it in almost every AI program, to build the message you send.</p>
+  <div data-mini="hello"></div>
+  <h2>2. Lists</h2>
+  <p>A <strong>list</strong> keeps several values in order. Counting starts at 0, so the first item is <code>[0]</code>. Everyone forgets this at first.</p>
+  <div data-code="z_list" data-title="lists.py"></div>
+  <h2>3. Repeat with for</h2>
+  <p><code>for</code> takes the items one at a time and runs the indented lines for each. The spaces at the start of a line matter: they tell Python what is inside the loop.</p>
+  <div data-code="z_for" data-title="loop.py"></div>
+  <h2>4. Decide with if</h2>
+  <p>Use <code>==</code> to ask "are these equal?". A single <code>=</code> stores a value. Mixing them up is the most common beginner error.</p>
+  <div data-code="z_if" data-title="decide.py"></div>
+  <div data-mini="total"></div>
+  <h2>5. Dictionaries</h2>
+  <p>A <strong>dictionary</strong> stores values under labels, like a form with filled boxes. Every message you send to an AI model is a dictionary, so this one matters most.</p>
+  <div data-code="z_dict" data-title="student.py"></div>
+  <h2>6. Functions</h2>
+  <p>A <strong>function</strong> is a named set of steps. You write it once and use it many times. What goes in is called an argument. What comes out is what you <code>return</code>.</p>
+  <div data-code="z_func" data-title="functions.py"></div>
+  <p><code>print</code> shows a value on the screen. <code>return</code> hands it back so the rest of your program can use it. An interviewer may well ask you the difference.</p>`,
+  quiz:[
+   {q:'marks = [40, 55, 70]. What is marks[1]?',o:['40','55','70','An error'],a:1,why:'Counting starts at 0, so marks[0] is 40 and marks[1] is 55.'},
+   {q:'What does a function give back if it prints a value but has no return?',o:['The printed value','An empty string','None','The number 0'],a:2,why:'Printing only shows it on the screen. Without return, the caller gets None.'},
+   {q:'Which line asks whether x equals 5?',o:['if x = 5:','if x == 5:','if x is equal 5:','x := 5'],a:1,why:'== compares. A single = stores a value.'}]},
+
+ {id:'py-files', title:'Errors, files and JSON', mins:35, tags:['python','beginner','errors','json','debugging'],
+  summary:'Real programs deal with messy input. Learn to read an error calmly, keep going when something is wrong, and work with JSON, the format apps use to talk to each other.',
+  goals:['Read an error message and find the line that caused it','Handle bad input with try and except','Read and write JSON'],
+  body:`<h2>Read errors from the bottom</h2>
+  <p>An error message looks frightening, but it is trying to help. Read the last line first, then the line number above it.</p>
+  <div data-code="z_trace" data-lang="text" data-title="what Python shows"></div>
+  <p>The last line says you tried to add text and a number. The line above says where: line 2 of <code>bill.py</code>. The fix is <code>int(price) + 50</code>.</p>
+  <table><thead><tr><th>Error</th><th>What it usually means</th></tr></thead><tbody>
+  <tr><td><code>NameError</code></td><td>A spelling mistake, or you used a name before creating it</td></tr>
+  <tr><td><code>TypeError</code></td><td>You mixed kinds, such as text and a number</td></tr>
+  <tr><td><code>KeyError</code></td><td>The dictionary has no such label</td></tr>
+  <tr><td><code>IndexError</code></td><td>The list is shorter than you thought</td></tr>
+  <tr><td><code>IndentationError</code></td><td>The spaces at the start of a line are wrong</td></tr>
+  <tr><td><code>ModuleNotFoundError</code></td><td>The library is not installed in this environment</td></tr></tbody></table>
+  <h2>Keep going when input is bad</h2>
+  <p>Put the risky line inside <code>try</code>. If it fails, Python runs <code>except</code> instead of stopping.</p>
+  <div data-code="z_try" data-title="safe.py"></div>
+  <p>Name the error you expect, such as <code>ValueError</code>. A bare <code>except:</code> hides every problem, including your own spelling mistakes.</p>
+  <h2>JSON</h2>
+  <p><strong>JSON</strong> is text that looks like Python lists and dictionaries. Apps send it to each other. <code>json.loads</code> turns the text into Python data. <code>json.dumps</code> turns Python data into text.</p>
+  <div data-code="z_json" data-title="data.py"></div>
+  <div data-mini="jobs"></div>
+  <h2>Installing Python on your own computer</h2>
+  <ol><li>Download it from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. On Windows, tick "Add python.exe to PATH" in the installer.</li>
+  <li>Install <a href="https://code.visualstudio.com" target="_blank" rel="noopener">VS Code</a>, a free editor.</li>
+  <li>Make a folder, open it in VS Code, create <code>hello.py</code>, and write <code>print("hello")</code>.</li>
+  <li>Open the terminal inside VS Code and run <code>python hello.py</code>. On Mac or Linux it is <code>python3 hello.py</code>.</li></ol>`,
+  quiz:[
+   {q:'A program fails with a long message. Where do you look first?',o:['The first line','The last line','The longest line','Nowhere, just run it again'],a:1,why:'The last line names the error. The lines above show where it happened.'},
+   {q:'What does json.loads do?',o:['Loads a file from the internet','Turns JSON text into Python data','Turns Python data into JSON text','Checks spelling in a JSON file'],a:1,why:'loads means "load from string". dumps goes the other way.'}]},
+
+ {id:'git-basics', title:'Git and GitHub: show your work', mins:25, tags:['git','github','beginner','terminal'],
+  summary:'Git remembers every version of your code. GitHub puts it online, where an employer can see it. For a fresher, a tidy GitHub page is proof that you can really build something.',
+  goals:['Save your work with Git','Put a project on GitHub without leaking a secret','Write a README that a busy person will read'],
+  body:`<h2>The idea</h2>
+  <p>A <strong>commit</strong> is a saved point in your project, with a short note. You can always go back to it. <strong>Git</strong> runs on your computer. <strong>GitHub</strong> is a website that keeps a copy.</p>
+  <h2>Set up once</h2>
+  <p>Install Git from <a href="https://git-scm.com" target="_blank" rel="noopener">git-scm.com</a> and make a free account on <a href="https://github.com" target="_blank" rel="noopener">github.com</a>. Use your real name in the username if you can. It will be on your resume.</p>
+  <div data-code="z_git0" data-lang="bash" data-title="terminal, one time only"></div>
+  <p class="small">This email is saved in every commit and is public. GitHub can give you a private "noreply" address under Settings, Emails.</p>
+  <h2>For each new project</h2>
+  <p>First make a file called <code>.gitignore</code>. It lists what must never go online. Your API key is the important one.</p>
+  <div data-code="z_ignore" data-lang="text" data-title=".gitignore"></div>
+  <p>Then create an empty repository on GitHub, copy its address, and run:</p>
+  <div data-code="z_git1" data-lang="bash" data-title="terminal, inside your project folder"></div>
+  <h2>Every day after that</h2>
+  <div data-code="z_git2" data-lang="bash" data-title="terminal"></div>
+  <p>Write notes that say what changed: "Handle empty notice", not "update". Commit small pieces often.</p>
+  <div class="call warn"><b>If a key goes online</b><div><p>Delete the key on the provider's website and make a new one, straight away. Removing the file is not enough, because Git remembers old versions.</p></div></div>
+  <h2>A README people read</h2>
+  <p>A recruiter may give your project half a minute. Put these at the top, in this order:</p>
+  <ol><li>One sentence: what it does and for whom.</li><li>The link to the live app, and one screenshot.</li><li>How well it works, with a number: "18 of my 20 test notices correct".</li><li>What it gets wrong. This is rare, and it makes people trust the rest.</li><li>How to run it.</li></ol>`,
+  quiz:[
+   {q:'You pushed an API key to GitHub by mistake. What comes first?',o:['Delete the file and push again','Make the repository private','Cancel the key and create a new one','Ask GitHub support to help'],a:2,why:'Someone may already have copied it. Only cancelling the key makes the copy useless.'},
+   {q:'Which commit note is best?',o:['update','final final 2','Show a warning when the notice is empty','changes as discussed'],a:2,why:'A good note tells the reader what changed without opening the code.'}]},
+
+ {id:'first-app', title:'Your first AI app, free and online', mins:45, tags:['beginner','project','streamlit','free api key','gemini','groq'],
+  summary:'You will build an app that reads an official notice and explains it in simple English, test it, and put it online with a link you can send to anyone. No payment card needed.',
+  goals:['Get a free API key and call a model','Turn the call into a small web app','Check that it works, with a number','Put it online'],
+  body:`<h2>What you are building</h2>
+  <p>Paste in a scholarship or exam notice. The app says what it is about, the last date, who it is for and what to do. It is small, it is useful, and you can explain every line of it.</p>
+  <h2>Step 1: get a free key</h2>
+  <p>An <strong>API key</strong> is a password that lets your program use a model. These options were free when checked on 27 December 2026. Limits change often, so look at the provider's page.</p>
+  <table><thead><tr><th>Option</th><th>Good for</th><th>Know this</th></tr></thead><tbody>
+  <tr><td><a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a></td><td>Starting out. Has free models</td><td>On the free tier, Google <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">may use what you send</a> to improve its products</td></tr>
+  <tr><td><a href="https://console.groq.com" target="_blank" rel="noopener">Groq</a></td><td>Very fast open models</td><td>10 requests a minute and 100 a day <a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener">on the main free models</a></td></tr>
+  <tr><td><a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a></td><td>Running a small model on your own computer. No key, no internet</td><td>Slow on an old laptop. Try it only with 8 GB of memory or more</td></tr></tbody></table>
+  <div class="call warn"><b>Never send private data</b><div><p>No Aadhaar numbers, marksheets, bank details or other people's information. Use public notices only.</p></div></div>
+  <h2>Step 2: make one call</h2>
+  <div data-code="z_setup_mac,z_setup_win" data-labels="Mac or Linux,Windows" data-lang="bash,powershell" data-title="terminal"></div>
+  <div data-code="z_hello" data-title="hello.py"></div>
+  <p>There are two messages, and each one is a dictionary. The <code>system</code> message sets the rules. The <code>user</code> message is the question. That is the heart of every AI app.</p>
+  <h2>Step 3: turn it into an app</h2>
+  <p><strong>Streamlit</strong> makes a web page from Python, so you don't need HTML yet. Put your key in a file called <code>.streamlit/secrets.toml</code>, which your <code>.gitignore</code> already hides.</p>
+  <div data-code="z_secrets" data-lang="text" data-title=".streamlit/secrets.toml"></div>
+  <div data-code="z_app" data-title="app.py"></div>
+  <p>Look at three choices here. An interviewer can ask about each one:</p>
+  <ul><li>The rules say <strong>use only what the notice says</strong>, and give the model a way out: "Not mentioned". Without that, it may invent a date.</li>
+  <li>The app checks for empty and very long text <strong>before</strong> calling the model.</li>
+  <li>When the call fails, the user sees a clear message. The technical detail goes to the logs.</li></ul>
+  <h2>Step 4: check it, with a number</h2>
+  <p>This is what most beginners skip. Take notices where you already know the answer, and count how many the app gets right.</p>
+  <div data-code="z_check" data-title="check.py"></div>
+  <p>Now add cases until you have 20, including hard ones: a notice with two dates, one with no date, one in Hindi. When one fails, change the rules and run everything again. The word for this is <strong>evaluation</strong>. Being able to talk about it will set you apart from most freshers.</p>
+  <h2>Step 5: put it online</h2>
+  <ol><li>Make a file called <code>requirements.txt</code> with two lines: <code>streamlit</code> and <code>openai</code>.</li>
+  <li>Push the project to a public GitHub repository. Check that <code>secrets.toml</code> is <strong>not</strong> there.</li>
+  <li>Sign in at <a href="https://share.streamlit.io" target="_blank" rel="noopener">share.streamlit.io</a> with GitHub, and choose your repository and <code>app.py</code>.</li>
+  <li>Open "Advanced settings" and paste the contents of <code>secrets.toml</code> into the Secrets box. Then deploy.</li></ol>
+  <p>The app goes to sleep after 12 hours with no visitors, and anyone can wake it with one click. Open it yourself before an interview. Everyone who has the link uses your free limit, so don't post it everywhere.</p>
+  <h2>Following the other lessons for free</h2>
+  <p>Many samples in this guide use Claude, which is paid. The ideas are the same for every model. Read the sample, then try the idea with the client from <code>hello.py</code>. Tool calling and structured output also work with this client, though some details differ between providers. The exercises and labs inside the lessons need no key at all.</p>`,
+  quiz:[
+   {q:'Why do the rules tell the model to write "Not mentioned"?',o:['To make the answers shorter','So it has an honest choice when a fact is missing','Because Streamlit needs that text','To use fewer tokens'],a:1,why:'If you ask for a date and give no way out, a model may make one up.'},
+   {q:'Your app gave a good answer for one notice. What should you do next?',o:['Put it on your resume','Try many notices with known answers and count','Switch to a bigger model','Add a login page'],a:1,why:'One good answer proves very little. A count over many cases is evidence.'},
+   {q:'Where does the key go when the app is online?',o:['In app.py','In the README','In the Secrets box of the hosting site','In requirements.txt'],a:2,why:'The repository is public, so the key must live outside it.'}]},
+ {id:'sql-basics', title:'SQL: ask questions of a table', mins:40, tags:['sql','beginner','database','data analyst'],
+  summary:'Almost every company keeps its data in tables. SQL is how you ask for what you need. It comes up in many fresher interviews, and one afternoon of practice covers the basics.',
+  goals:['Pick rows and columns with SELECT and WHERE','Count and add up with GROUP BY','Combine two tables with JOIN'],
+  body:`<h2>One table, one question</h2>
+  <p>Think of a table as a sheet: each row is one thing, each column is one fact about it. These examples use a small shop.</p>
+  <table><thead><tr><th>id</th><th>customer_id</th><th>city</th><th>amount</th></tr></thead><tbody>
+  <tr><td>1</td><td>1</td><td>Ranchi</td><td>500</td></tr><tr><td>2</td><td>2</td><td>Patna</td><td>1200</td></tr><tr><td>3</td><td>1</td><td>Ranchi</td><td>300</td></tr><tr><td>4</td><td>3</td><td>Patna</td><td>700</td></tr></tbody></table>
+  <div data-code="z_sql1" data-lang="sql" data-title="orders above 600"></div>
+  <p>Read it like a sentence: show the city and amount, from orders, where the amount is above 600, biggest first.</p>
+  <h2>Totals for each group</h2>
+  <p><code>GROUP BY</code> puts rows with the same value together, so you get one answer for each group.</p>
+  <div data-code="z_sql2" data-lang="sql" data-title="sales by city"></div>
+  <p><code>WHERE</code> filters rows <strong>before</strong> grouping. <code>HAVING</code> filters groups <strong>after</strong>. This is a very common interview question.</p>
+  <h2>Two tables together</h2>
+  <p>The customer's name is in another table. <code>JOIN</code> matches rows that share an id.</p>
+  <div data-code="z_sql3" data-lang="sql" data-title="who ordered what"></div>
+  <p>A plain <code>JOIN</code> keeps only customers who have an order. A <code>LEFT JOIN</code> keeps every customer, and leaves the order part empty (<code>NULL</code>) for those who have none.</p>
+  <div data-mini="sql"></div>`,
+  quiz:[
+   {q:'You want only cities whose total sales are above 1000. Where does the condition go?',o:['In WHERE','In HAVING','In ORDER BY','In SELECT'],a:1,why:'The total exists only after grouping, so the filter has to come after it: HAVING.'},
+   {q:'You need a list of all customers, including those who never ordered. Which join?',o:['JOIN','LEFT JOIN from customers','LEFT JOIN from orders','No join can do it'],a:1,why:'LEFT JOIN keeps every row of the table on the left, matched or not.'}]},
+
+]});
+track({id:'t-job', code:'J', title:'Resume, search and interviews', level:'career', blurb:'Your resume, where to apply, how to write to people, how to spot a fake job, and what happens in a fresher interview.', lessons:[
+ {id:'resume', title:'A resume that gets you a call', mins:20, tags:['resume','cv','fresher','linkedin','naukri','job'],
+  summary:'Your marks and college are already decided. Your projects are not. Put what you built at the top, describe it with facts, and keep it to one page.',
+  goals:['Arrange a one-page resume when you have no experience','Turn a vague line into a clear one','Handle low marks, a backlog or a gap honestly'],
+  body:`<h2>The order that helps you</h2>
+  <ol><li><strong>Name, phone, email, GitHub, LinkedIn.</strong> No photo, father's name, religion or full address.</li>
+  <li><strong>Skills.</strong> One or two lines, and only what you can answer questions on.</li>
+  <li><strong>Projects.</strong> Two or three, each with a live link. This is your experience.</li>
+  <li><strong>Internships or any work.</strong> Family shop, tuition and call centre work all count. They show you can be relied on.</li>
+  <li><strong>Education.</strong> Degree, college and year.</li></ol>
+  <p>Use one page, one column and a plain font, saved as a PDF. Fancy designs can confuse the software that reads resumes.</p>
+  <h2>Say what you did, with facts</h2>
+  <table><thead><tr><th>Weak</th><th>Better</th></tr></thead><tbody>
+  <tr><td>Made a chatbot using AI</td><td>Built an app that explains official notices in simple English (Python, Streamlit, Gemini API). It gets 18 of my 20 test notices right. Live link, code link</td></tr>
+  <tr><td>Good knowledge of Python, ML, DL, NLP, GenAI</td><td>Python, SQL, Git, LLM APIs, basic RAG</td></tr>
+  <tr><td>Hard-working team player</td><td>Taught maths to 12 school students for two years while studying</td></tr></tbody></table>
+  <p>A useful pattern is: <strong>what you built, for whom, with what, and how well it works</strong>.</p>
+  <div class="call warn"><b>Use your own numbers</b><div><p>The numbers above are examples. Run your own check and write what you got, even if it is 13 of 20. If you invent a number, one question will expose it: "How did you measure that?"</p></div></div>
+  <h2>Low marks, a backlog or a gap</h2>
+  <ul><li><strong>Low marks.</strong> You can leave the percentage off. If a form or a person asks, give the true number. Companies check documents before joining, and a false one can cost you the job later.</li>
+  <li><strong>Some companies have a cut-off,</strong> often 60%. If you are below it, don't spend energy there. Many smaller companies and startups have none.</li>
+  <li><strong>A gap.</strong> One honest line is enough: "2026: learning Python and building projects (see GitHub)". Then the projects speak for you.</li></ul>
+  <h2>LinkedIn and Naukri</h2>
+  <p>Recruiters search by skill words. In your headline, write what you do, not that you are looking: "Python and LLM apps. Built Notice Explainer. B.Tech 2026". Add the project link to the Featured section. On Naukri, fill in every skill you can defend, and keep the profile up to date.</p>
+  <div data-widget="resumecheck"></div>`,
+  quiz:[
+   {q:'You have no work experience. What goes just below your skills?',o:['Hobbies','Projects with links','A long career objective','School marks'],a:1,why:'Projects are your evidence. Put them where they will be seen first.'},
+   {q:'A form asks for your percentage, and it is 54. What do you write?',o:['60, to pass the filter','54','Leave the form','"Will discuss in interview"'],a:1,why:'Documents are checked before joining. A false number can end the job even after you get it.'}]},
+
+ {id:'job-search', title:'Finding jobs, and avoiding fake ones', mins:20, tags:['job search','referral','fresher','scam','linkedin','naukri'],
+  summary:'Applying online to hundreds of jobs and waiting is slow. Write to people as well, show them something you built, and never pay anyone for a job.',
+  goals:['Split your week between applying, writing to people and building','Write a short message that gets a reply','Spot a job scam before it costs you money'],
+  body:`<h2>Where to look</h2>
+  <ul><li><strong>Naukri, LinkedIn, Indeed, Internshala.</strong> Filter by "last 24 hours" and "fresher". Early applications get seen more.</li>
+  <li><strong>Company career pages.</strong> Make a list of 40 smaller companies in cities you could move to. Check them every week.</li>
+  <li><strong>Startups.</strong> Wellfound and LinkedIn. They care more about what you can build.</li>
+  <li><strong>National Career Service.</strong> The government portal at <a href="https://www.ncs.gov.in" target="_blank" rel="noopener">ncs.gov.in</a> is free.</li>
+  <li><strong>Seniors from your college.</strong> They remember being where you are. This is your best source, and the one most people are too shy to use.</li></ul>
+  <h2>A normal week</h2>
+  <table><thead><tr><th>Do this</th><th>How much</th></tr></thead><tbody>
+  <tr><td>Apply to jobs that fit you</td><td>15 to 20, each with two minutes spent on matching the resume to the post</td></tr>
+  <tr><td>Write to people</td><td>10 messages</td></tr>
+  <tr><td>Improve your project, and practise questions</td><td>About half of your time</td></tr></tbody></table>
+  <p>These numbers are a starting point, not a rule. Write down every application in a sheet. After 50, look at it. <strong>No calls?</strong> Fix the resume and the project. <strong>Calls but no second round?</strong> Practise the basics. <strong>Final rounds but no offer?</strong> You are close, so keep going.</p>
+  <h2>Messages that get replies</h2>
+  <p>Keep it short, show something, and ask for one small thing.</p>
+  <div data-code="z_msg1,z_msg2,z_msg3" data-labels="To a senior,To a startup,Follow-up" data-lang="text" data-title="copy and change it"></div>
+  <p>Most people won't reply. That is about their inbox, not about you. Follow up once after a week, then move on.</p>
+  <h2>Fake jobs</h2>
+  <p>People who are worried about work are the easiest to cheat. The rule is simple: <strong>a real employer does not charge you to hire you.</strong> The National Career Service also says that jobseekers should not pay fees to employers.</p>
+  <p>Stop if you see any of these:</p>
+  <ul><li>A fee for registration, training, a laptop, a uniform or "document verification", even if it is "refundable"</li>
+  <li>An offer letter without a real interview</li>
+  <li>An interview only on WhatsApp or Telegram, from an ordinary Gmail address</li>
+  <li>High pay for typing, liking videos or giving ratings</li>
+  <li>Someone asking for an OTP, a bank password, or the use of your bank account</li></ul>
+  <p>To check an offer, find the company's own website yourself and call or email the address you find there. Don't use the number in the message.</p>
+  <div class="call warn"><b>Already paid?</b><div><p>In India, call <strong>1930</strong> at once and report it at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. Tell your bank too. Speed matters. Don't be ashamed: it happens to careful people.</p></div></div>
+  <h2>Read before you sign</h2>
+  <p>Some companies ask for a <strong>service bond</strong>: you pay if you leave early. Ask how long it lasts and how much you would pay, and get it in writing. Don't hand over your original certificates to keep. If a "training period" is unpaid, ask when pay starts, and get that in writing too.</p>`,
+  quiz:[
+   {q:'A company sends an offer letter and asks for a refundable laptop deposit of Rs 3,000. What is it?',o:['Normal for remote jobs','Almost certainly a scam','Fine if they send a receipt','Fine if the amount is small'],a:1,why:'A real employer does not charge you. "Refundable" is there to make you relax.'},
+   {q:'You sent 50 applications and had no calls. What should you change first?',o:['Send 200 more of the same','The resume and the project','Your interview answers','The city'],a:1,why:'No calls means the problem is before the interview: what people see on the page.'}]},
+
+ {id:'fresher-rounds', title:'What happens in a fresher interview', mins:25, tags:['interview','fresher','aptitude','hr','coding round'],
+  summary:'Most fresher hiring follows the same few rounds. Know what each one tests, prepare for that, and learn to talk about your project for five minutes without notes.',
+  goals:['Prepare for each round separately','Explain your project clearly','Answer when you don\'t know','Handle the usual HR questions'],
+  body:`<h2>The rounds</h2>
+  <table><thead><tr><th>Round</th><th>What they check</th><th>How to prepare</th></tr></thead><tbody>
+  <tr><td>Aptitude test</td><td>Percentages, ratios, time and work, reasoning, English</td><td>30 minutes a day for a month. Service companies often use this to cut the list</td></tr>
+  <tr><td>Coding test</td><td>Easy problems: strings, lists, counting, simple loops</td><td>50 to 80 easy problems, typed by yourself, with a timer</td></tr>
+  <tr><td>Technical talk</td><td>Python, SQL, your project, basic AI ideas</td><td>The <a href="#warmup">first-job questions</a> on this site, said out loud</td></tr>
+  <tr><td>HR</td><td>Will you join, stay, and work well with others?</td><td>Short, true answers. See below</td></tr></tbody></table>
+  <p>Small companies often replace the tests with a task to build at home. That suits you, because you have already built something.</p>
+  <h2>Talk about your project</h2>
+  <p>"Tell me about your project" is the most likely question of all, and the one you control. Prepare five parts, about a minute each:</p>
+  <ol><li><strong>The problem.</strong> "Notices in my college were hard to read, and people missed dates."</li>
+  <li><strong>What it does.</strong> Open the live link and show it.</li>
+  <li><strong>How it works.</strong> Follow one notice from the text box to the answer.</li>
+  <li><strong>What went wrong.</strong> "It invented a date when there was none. I added a rule and a test for that."</li>
+  <li><strong>What you would do next.</strong> One thing, with a reason.</li></ol>
+  <p>Part four is where you win. Someone who copied a project has no such story.</p>
+  <div class="call tip"><b>Practise out loud</b><div><p>Record yourself on your phone and listen once. If speaking in English makes you nervous, practise the same five parts every day for a week. Simple, slow English is completely fine.</p></div></div>
+  <h2>When you don't know</h2>
+  <p>Don't guess with confidence. Say what you know, then how you would find out: "I haven't used that. I know it stores vectors for search. I would read the quick-start and try it on ten documents." Interviewers expect gaps in a fresher. Pretending worries them more.</p>
+  <h2>HR questions, answered honestly</h2>
+  <table><thead><tr><th>They ask</th><th>You could say</th></tr></thead><tbody>
+  <tr><td>Why are your marks low?</td><td>"I didn't study consistently in college. This year I have. In four months I learned Python and built this." Then show it. Don't blame teachers or family</td></tr>
+  <tr><td>What did you do after college?</td><td>"I spent the time learning to build AI apps. My GitHub shows it month by month."</td></tr>
+  <tr><td>What salary do you expect?</td><td>"What is the range for this role?" If they insist, give a range you found for that role and city</td></tr>
+  <tr><td>Can you relocate, or work shifts?</td><td>The truth. Saying yes and then refusing hurts you more</td></tr>
+  <tr><td>Do you have any questions?</td><td>"What would I work on in the first three months?" Always ask one</td></tr></tbody></table>
+  <h2>After a rejection</h2>
+  <p>The same evening, write down every question you couldn't answer. Learn those before the next one. After five interviews you will have your own list, and it will be better than any list on the internet.</p>`,
+  quiz:[
+   {q:'Which part of the project story shows best that the work is yours?',o:['The list of tools','What went wrong and how you fixed it','The number of lines of code','The name of the model'],a:1,why:'Real problems come only from real work, so this part is hard to fake.'},
+   {q:'You are asked about a tool you have never used. What is best?',o:['Describe it confidently anyway','Say no, and stop there','Say what you know and how you would learn it','Change the topic'],a:2,why:'It is honest, and it shows how you think, which is what they are testing in a fresher.'}]},
+]});
+code({
+ z_vars:R`
+name = "Asha"
+marks = 54
+print(name)
+print(marks + 6)
+print(f"{name} got {marks} marks")`,
+ z_list:R`
+skills = ["Python", "SQL"]
+skills.append("Git")          # add one at the end
+print(skills[0])              # the first item
+print(len(skills))            # how many
+print("SQL" in skills)        # is it there?`,
+ z_for:R`
+prices = [120, 80, 200]
+total = 0
+for p in prices:
+    total = total + p         # runs once for each price
+    print("so far", total)
+print("final", total)         # no spaces: runs once, after the loop`,
+ z_if:R`
+marks = 54
+if marks >= 60:
+    print("first division")
+elif marks >= 45:
+    print("second division")
+else:
+    print("try again")`,
+ z_dict:R`
+student = {"name": "Asha", "city": "Ranchi", "skills": ["Python", "SQL"]}
+print(student["city"])
+student["city"] = "Pune"              # change a value
+print(student.get("phone", "none"))   # a safe way to ask: no error if missing
+
+# a message to an AI model is the same thing
+message = {"role": "user", "content": "What is an API?"}
+print(message["content"])`,
+ z_func:R`
+def with_tax(price, rate=18):
+    tax = price * rate / 100
+    return price + tax
+
+print(with_tax(100))          # uses the usual rate, 18
+print(with_tax(100, 5))       # uses 5`,
+ z_trace:R`
+Traceback (most recent call last):
+  File "bill.py", line 2, in <module>
+    total = price + 50
+            ~~~~~~^~~~
+TypeError: can only concatenate str (not "int") to str`,
+ z_try:R`
+def to_number(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+for t in ["42", "forty", " 7 "]:
+    print(repr(t), "gives", to_number(t))`,
+ z_json:R`
+import json
+
+text = '{"title": "Python intern", "city": "Pune", "stipend": 15000}'
+job = json.loads(text)                # text becomes a dictionary
+print(job["city"], job["stipend"] * 6)
+
+job["applied"] = True
+print(json.dumps(job, indent=2))      # and back to text`,
+ z_sql1:R`
+SELECT city, amount
+FROM orders
+WHERE amount > 600
+ORDER BY amount DESC;`,
+ z_sql2:R`
+SELECT city, COUNT(*) AS orders, SUM(amount) AS sales
+FROM orders
+GROUP BY city
+HAVING SUM(amount) > 1000;`,
+ z_sql3:R`
+SELECT customers.name, orders.amount
+FROM customers
+JOIN orders ON orders.customer_id = customers.id
+ORDER BY orders.id;`,
+ z_git0:R`
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main`,
+ z_ignore:R`
+.env
+.streamlit/secrets.toml
+.venv/
+__pycache__/`,
+ z_git1:R`
+git init
+git add .
+git status                    # look: no key file should be in this list
+git commit -m "First working version"
+git remote add origin https://github.com/YOUR-NAME/notice-explainer.git
+git push -u origin main`,
+ z_git2:R`
+git status                    # what changed?
+git add .
+git commit -m "Handle empty notice"
+git push`,
+ z_setup_mac:R`
+mkdir notice-explainer && cd notice-explainer
+python3 -m venv .venv
+source .venv/bin/activate
+pip install openai streamlit
+export API_KEY="paste-your-key-here"
+python hello.py`,
+ z_setup_win:R`
+mkdir notice-explainer; cd notice-explainer
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install openai streamlit
+$env:API_KEY = "paste-your-key-here"
+python hello.py`,
+ z_secrets:R`
+API_KEY = "paste-your-key-here"
+
+# Using Groq instead? Remove the # from the next two lines
+# BASE_URL = "https://api.groq.com/openai/v1"
+# MODEL = "openai/gpt-oss-20b"`,
+ z_msg1:R`
+Hi Rohan, I'm Asha, from the 2026 batch of our college.
+I saw that you work at Acme as a developer.
+
+I built an app that explains official notices in simple English:
+<link>
+
+Could you tell me what freshers are tested on at Acme?
+Two lines would help me a lot.`,
+ z_msg2:R`
+Hi Meera, I saw that Acme is building a support assistant.
+
+I'm a 2026 graduate. I built a small app that reads notices and
+pulls out the dates. It gets 18 of my 20 test notices right: <link>
+
+Do you take interns? I'm happy to do a small task first.
+
+Asha, <phone>`,
+ z_msg3:R`
+Hi Meera, a short follow-up on my note from last week.
+Since then I added Hindi notices to the app: <link>
+If you are not hiring now, may I write again in March?`,
+ z_hello:R`
+# hello.py: your first call to a language model
+import os
+from openai import OpenAI          # one library, many providers
+
+client = OpenAI(
+    api_key=os.environ["API_KEY"],
+    base_url=os.environ.get("BASE_URL",
+             "https://generativelanguage.googleapis.com/v1beta/openai/"),
+)
+MODEL = os.environ.get("MODEL", "gemini-3.5-flash-lite")
+
+reply = client.chat.completions.create(
+    model=MODEL,
+    messages=[
+        {"role": "system", "content": "Answer in one short sentence."},
+        {"role": "user", "content": "What is an API?"},
+    ],
+)
+print(reply.choices[0].message.content)`,
+ z_app:R`
+# app.py: paste a notice, get a simple explanation
+import streamlit as st
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=st.secrets["API_KEY"],
+    base_url=st.secrets.get("BASE_URL",
+             "https://generativelanguage.googleapis.com/v1beta/openai/"),
+)
+MODEL = st.secrets.get("MODEL", "gemini-3.5-flash-lite")
+
+RULES = """You explain official notices to students in simple English.
+Use only what the notice says. If something is missing, write "Not mentioned".
+Reply with exactly these four lines:
+What it is about: ...
+Last date: ...
+Who it is for: ...
+What to do: ..."""
+
+def explain(notice):
+    reply = client.chat.completions.create(
+        model=MODEL,
+        messages=[{"role": "system", "content": RULES},
+                  {"role": "user", "content": notice}],
+    )
+    return reply.choices[0].message.content
+
+st.title("Notice explainer")
+notice = st.text_area("Paste a college or government notice", height=220)
+
+if st.button("Explain it"):
+    if not notice.strip():
+        st.warning("Paste a notice first.")
+    elif len(notice) > 8000:
+        st.warning("That is too long. Paste only the main part.")
+    else:
+        try:
+            with st.spinner("Reading..."):
+                answer = explain(notice)
+            st.write(answer.replace("\n", "\n\n"))   # one line each
+            st.caption("AI can make mistakes. Check dates in the original notice.")
+        except Exception as e:
+            st.error("The model could not answer. Wait a minute and try again.")
+            print("model call failed:", e)      # you see this in the logs, the user does not`,
+ z_check:R`
+# check.py: does it really work? Ask it things you already know the answer to
+import os, time
+from openai import OpenAI
+
+RULES = open("app.py").read().split('RULES = """')[1].split('"""')[0]
+client = OpenAI(api_key=os.environ["API_KEY"],
+                base_url=os.environ.get("BASE_URL",
+                "https://generativelanguage.googleapis.com/v1beta/openai/"))
+MODEL = os.environ.get("MODEL", "gemini-3.5-flash-lite")
+
+CASES = [   # (notice, words that must appear in the answer)
+    ("Semester 5 exam forms are open for all B.Tech students. Submit at the "
+     "exam cell by 14 March. Fee Rs 900. Late fee Rs 200 till 18 March.", ["14 March"]),
+    ("The library will stay closed on Friday for stock checking.", ["Not mentioned", "library"]),
+    ("Post-matric scholarship: SC/ST students may apply on the state portal "
+     "up to 30 November. Income certificate required.", ["30 November", "certificate"]),
+]
+
+passed = 0
+for notice, must_have in CASES:
+    reply = client.chat.completions.create(model=MODEL, messages=[
+        {"role": "system", "content": RULES}, {"role": "user", "content": notice}])
+    answer = reply.choices[0].message.content
+    missing = [w for w in must_have if w.lower() not in answer.lower()]
+    passed += not missing
+    print("PASS" if not missing else f"FAIL, missing {missing}", "|", notice[:40])
+    time.sleep(5)                       # free tiers allow only a few calls a minute
+print(f"{passed} of {len(CASES)} passed")`,
+});
+Object.assign(META,{
+ z_vars:{out:'Asha\n60\nAsha got 54 marks'}, z_list:{out:'Python\n3\nTrue'},
+ z_for:{out:'so far 120\nso far 200\nso far 400\nfinal 400'}, z_if:{out:'second division'},
+ z_dict:{out:'Ranchi\nnone\nWhat is an API?'}, z_func:{out:'118.0\n105.0'},
+ z_try:{out:"'42' gives 42\n'forty' gives None\n' 7 ' gives 7"},
+ z_json:{out:'Pune 90000\n{\n  "title": "Python intern",\n  "city": "Pune",\n  "stipend": 15000,\n  "applied": true\n}'},
+ z_sql1:{out:'city   amount\nPatna  1200\nPatna  700'}, z_sql2:{out:'city   orders  sales\nPatna  2       1900'},
+ z_sql3:{out:'name   amount\nAsha   500\nRavi   1200\nAsha   300\nMeena  700'},
+ z_app:{needs:'Create <code>.streamlit/secrets.toml</code>, then run <code>streamlit run app.py</code>. Your browser opens by itself.'},
+ z_check:{needs:'Set <code>API_KEY</code> in the terminal, as in step 2. The answers come from a model, so the wording changes from run to run.'},
+});
+Object.assign(MINI,{
+ hello:{title:'Build a sentence',task:'<p>Change the last line so it prints <code>Ravi lives in Patna</code>, using the two names and an f-string.</p>',
+  starter:'name = "Ravi"\ncity = "Patna"\nsentence = "TODO"\nprint(sentence)',
+  solution:'name = "Ravi"\ncity = "Patna"\nsentence = f"{name} lives in {city}"\nprint(sentence)',
+  check:'assert sentence == "Ravi lives in Patna", f"expected: Ravi lives in Patna. Got: {sentence}"',
+  hints:['Put an <code>f</code> before the first quote.','<code>f"{name} lives in ..."</code>. Do the same for the city.']},
+ total:{title:'Add only the big ones',task:'<p>Add up only the prices that are 100 or more. The answer should be 320. You need an <code>if</code> inside the <code>for</code>.</p>',
+  starter:'prices = [120, 80, 200, 45]\ntotal = 0\nfor p in prices:\n    # TODO: add p only when it is 100 or more\n    total = total + p\nprint(total)',
+  solution:'prices = [120, 80, 200, 45]\ntotal = 0\nfor p in prices:\n    if p >= 100:\n        total = total + p\nprint(total)',
+  check:'assert total != 445, "you added every price. Add an if inside the loop"\nassert total == 320, f"expected 320, got {total}"',
+  hints:['Write <code>if p >= 100:</code> inside the loop.','The adding line needs four more spaces, so that it sits inside the <code>if</code>.']},
+ jobs:{title:'Read a messy list of jobs',task:'<p>Each line should be JSON, but one is broken. Finish <code>titles</code> so it returns the titles of the good ones and skips the bad one.</p>',
+  starter:'import json\n\nlines = [\'{"title": "Python intern", "city": "Pune"}\',\n         \'sorry, page not found\',\n         \'{"title": "Data analyst", "city": "Delhi"}\']\n\ndef titles(rows):\n    found = []\n    for row in rows:\n        # TODO: this line crashes on the bad row. Use try and except\n        job = json.loads(row)\n        found.append(job["title"])\n    return found\n\nprint(titles(lines))',
+  solution:'import json\n\nlines = [\'{"title": "Python intern", "city": "Pune"}\',\n         \'sorry, page not found\',\n         \'{"title": "Data analyst", "city": "Delhi"}\']\n\ndef titles(rows):\n    found = []\n    for row in rows:\n        try:\n            job = json.loads(row)\n            found.append(job["title"])\n        except json.JSONDecodeError:\n            pass          # skip this row\n    return found\n\nprint(titles(lines))',
+  check:'assert titles(lines) == ["Python intern", "Data analyst"], f"got {titles(lines)}"\nassert titles([]) == [], "an empty list should give an empty list"',
+  hints:['Put the two lines that can fail inside <code>try:</code>.','Catch <code>json.JSONDecodeError</code>, and write <code>pass</code> to skip the row.']},
+ sql:{title:'Your turn: sales for each customer',task:'<p>Write one query that gives each customer\'s <strong>name</strong> and the <strong>total</strong> they spent, biggest first. You need <code>JOIN</code>, <code>GROUP BY</code> and <code>ORDER BY</code>. Change only the text of <code>query</code>.</p>',
+  starter:'import sqlite3\n\ndb = sqlite3.connect(":memory:")\ndb.executescript("""\nCREATE TABLE customers (id INTEGER, name TEXT);\nINSERT INTO customers VALUES (1,\'Asha\'), (2,\'Ravi\'), (3,\'Meena\'), (4,\'John\');\nCREATE TABLE orders (id INTEGER, customer_id INTEGER, city TEXT, amount INTEGER);\nINSERT INTO orders VALUES (1,1,\'Ranchi\',500), (2,2,\'Patna\',1200),\n                          (3,1,\'Ranchi\',300), (4,3,\'Patna\',700);\n""")\n\nquery = """\nSELECT name\nFROM customers\n"""\n\nrows = db.execute(query).fetchall()\nfor row in rows:\n    print(row)',
+  solution:'import sqlite3\n\ndb = sqlite3.connect(":memory:")\ndb.executescript("""\nCREATE TABLE customers (id INTEGER, name TEXT);\nINSERT INTO customers VALUES (1,\'Asha\'), (2,\'Ravi\'), (3,\'Meena\'), (4,\'John\');\nCREATE TABLE orders (id INTEGER, customer_id INTEGER, city TEXT, amount INTEGER);\nINSERT INTO orders VALUES (1,1,\'Ranchi\',500), (2,2,\'Patna\',1200),\n                          (3,1,\'Ranchi\',300), (4,3,\'Patna\',700);\n""")\n\nquery = """\nSELECT customers.name, SUM(orders.amount) AS total\nFROM customers\nJOIN orders ON orders.customer_id = customers.id\nGROUP BY customers.id, customers.name\nORDER BY total DESC\n"""\n\nrows = db.execute(query).fetchall()\nfor row in rows:\n    print(row)',
+  check:'assert rows and len(rows[0]) == 2, "select two things: the name and the total"\nassert len(rows) == 3, f"expected 3 rows, one for each customer who ordered. Got {len(rows)}"\nassert rows == [("Ravi", 1200), ("Asha", 800), ("Meena", 700)], f"check the totals and the order. Got {rows}"',
+  hints:['Start from the JOIN example above, and replace <code>orders.amount</code> with <code>SUM(orders.amount) AS total</code>.','Add <code>GROUP BY customers.id, customers.name</code>, then <code>ORDER BY total DESC</code>.']},
+});
+Object.assign(EXTRA,{
+ 'py-basics':{pre:['zero-plan'],mistakes:['<strong>Watching videos without typing.</strong> It feels like learning, but nothing stays. Type every example, then change something in it.','<strong>Forgetting the colon</strong> after <code>if</code>, <code>for</code> and <code>def</code>.','<strong>Trying to learn all of Python first.</strong> These six ideas are enough to start building.'],
+  recap:['A dictionary is a form with labels. Messages to AI models are dictionaries.','print shows a value. return hands it back.'],
+  ex:{title:'Count the shortlisted students',task:'<p>This one uses everything above. Finish <code>shortlist</code> so it returns a list with the <strong>names</strong> of students who know the given skill.</p>',
+   starter:'students = [\n    {"name": "Asha", "skills": ["Python", "SQL"]},\n    {"name": "Ravi", "skills": ["Excel"]},\n    {"name": "Meena", "skills": ["Python"]},\n]\n\ndef shortlist(people, skill):\n    names = []\n    # TODO: go through people, and keep the name if the skill is in their list\n    return names\n\nprint(shortlist(students, "Python"))',
+   solution:'students = [\n    {"name": "Asha", "skills": ["Python", "SQL"]},\n    {"name": "Ravi", "skills": ["Excel"]},\n    {"name": "Meena", "skills": ["Python"]},\n]\n\ndef shortlist(people, skill):\n    names = []\n    for person in people:\n        if skill in person["skills"]:\n            names.append(person["name"])\n    return names\n\nprint(shortlist(students, "Python"))',
+   check:'r = shortlist(students, "Python")\nassert r is not None, "return the list. Printing it is not enough"\nassert r == ["Asha", "Meena"], f"expected Asha and Meena, got {r}"\nassert shortlist(students, "Excel") == ["Ravi"], "it should work for any skill, not only Python"\nassert shortlist(students, "Java") == [], "nobody knows Java, so return an empty list"',
+   hints:['Write <code>for person in people:</code>. Each person is a dictionary.','<code>if skill in person["skills"]:</code> and then <code>names.append(person["name"])</code>.']}},
+ 'py-files':{pre:['py-basics'],recap:['Read the last line of the error first.','Expect bad input. Catch the exact error you expect.']},
+ 'sql-basics':{recap:['WHERE filters rows. HAVING filters groups.','LEFT JOIN keeps everyone from the first table.']},
+ 'git-basics':{recap:['Write .gitignore before the first commit.','A leaked key must be cancelled, not just deleted.']},
+ 'first-app':{pre:['py-files','git-basics'],mistakes:['<strong>Copying everything and moving on.</strong> Change the rules, break something, and see what happens. That is where the interview answers come from.','<strong>Building ten small apps.</strong> One app that is tested, online and explained is worth more.','<strong>Naming the file <code>openai.py</code> or <code>streamlit.py</code>.</strong> Python then imports your file instead of the library.'],
+  recap:['An AI app is rules, a question and checks around them.','A number from 20 test cases is worth more than a nice demo.']},
+ 'resume':{recap:['What you built, for whom, with what, and how well it works.','Every word must survive the question "tell me more".']},
+ 'job-search':{recap:['A real employer never charges you.','Write to people. Show something. Ask for one small thing.']},
+ 'fresher-rounds':{recap:['Your project is the question you control. Prepare it best.','"I don\'t know, but I would find out like this" is a good answer.']},
+});
+const WEEKS=[
+ ['Learn basic Python',['py-basics'],'You solved the three exercises without opening the solution'],
+ ['Errors, files and JSON',['py-files'],'Python runs on your computer, and you solved 10 easy problems'],
+ ['Git and GitHub',['git-basics'],'One small program is on your GitHub page'],
+ ['Your first AI app',['first-app'],'A live link that opens on a friend\'s phone'],
+ ['Test the app properly',['ai-engineer','tokens','prompting'],'A README with your score out of 20 test notices'],
+ ['SQL, and 30 minutes of aptitude practice a day',['sql-basics'],'You can write a JOIN with GROUP BY without looking'],
+ ['Clean data out of a model',['python-ai','structured-output'],'Your app gives the last date as proper data, not only as text'],
+ ['Search your own documents',['embeddings','rag-intro','chunking'],'You can explain RAG to a friend in one minute'],
+ ['Second project: answer questions from a handbook',['projects','evals'],'It is live, and you have a score for 20 questions'],
+ ['Resume and profiles, then start applying',['resume','job-search'],'A one-page PDF, and your first 15 applications'],
+ ['Tools and agents, the basics',['tool-calling','agents-intro'],'You can say when an agent is not needed'],
+ ['Interview practice',['fresher-rounds'],'You answered all the first-job questions out loud, and did two mock interviews'],
+];
+let TICKS=store.get('ticks',{});
+function tickBox(k,html){ return `<label class="tick"><input type="checkbox" data-k="${k}" ${TICKS[k]?'checked':''}><span>${html}</span></label>`; }
+function tickWire(el,upd){ $$('input[data-k]',el).forEach(c=>c.onchange=()=>{ if(c.checked) TICKS[c.dataset.k]=1; else delete TICKS[c.dataset.k]; store.set('ticks',TICKS); upd(); }); upd(); }
+W('weekplan','Your 12-week plan', el=>{
+  el.innerHTML=`<p class="hint" id="wk-n" role="status"></p><ol class="weeks">${WEEKS.map(([t,ids,r],i)=>`<li>${tickBox('w'+i,`<b>${t}</b><span>Result: ${r}.</span>`)}<p>${ids.length>1?'Lessons':'Lesson'}: ${ids.map(x=>`<a href="#${x}">${esc(BYID[x].title)}</a>`).join(', ')}</p></li>`).join('')}</ol>
+   <p class="small">Start applying in week 10 even if you feel unready. Interviews teach you what to study next.</p>`;
+  tickWire(el,()=>{ const n=WEEKS.filter((w,i)=>TICKS['w'+i]).length; $('#wk-n',el).textContent=n?`${n} of 12 weeks done. Saved in this browser.`:'Tick a week when its result exists. Your ticks are saved in this browser.'; });
+});
+W('resumecheck','Check your resume before you send it', el=>{
+  const items=['It fits on one page, and the PDF opens on a phone','Every link works when you are signed out','My projects come before my education','Each project says what it does, for whom, and how well','Every number is one I measured myself','I can answer questions on every skill I listed','No photo, religion, father\'s name or full address','The email address looks professional','Someone else read it and found no spelling mistakes','I changed the skills line to match this job, truthfully'];
+  el.innerHTML=`<p class="hint" id="rc-n" role="status"></p>${items.map((t,i)=>tickBox('r'+i,t)).join('')}`;
+  tickWire(el,()=>{ const n=items.filter((w,i)=>TICKS['r'+i]).length; $('#rc-n',el).textContent=n===items.length?'All 10 done. Send it.':`${n} of ${items.length} done.`; });
+});
+/* First-job questions: [group, question, answer html, lesson id] */
+const WARM=[
+ ['About you and your project','Tell me about yourself.','<p>Keep it under a minute: who you are, what you have been learning, what you built, and why this job.</p><p>"I finished my B.Tech in 2026. For the last four months I have been learning Python and building small AI apps. My main one explains official notices in simple English, and it is live. I\'d like to do this kind of work every day, which is why I applied here."</p><p>Leave out your family, school marks and hobbies unless they ask.</p>','fresher-rounds'],
+ ['About you and your project','Explain your project to me as if I were not technical.','<p>"You paste in a long official notice. The app tells you what it is about, the last date, who it is for, and what to do. I made it because people in my college kept missing deadlines."</p><p>No tool names. They want to see whether you can talk to a customer.</p>','first-app'],
+ ['About you and your project','What was the hardest problem you faced in it?','<p>Tell one true story with four parts: what happened, how you noticed, what you tried, what changed.</p><p>"It invented a last date when the notice had none. I noticed because I tested it with notices where I knew the answer. I told it to write \'Not mentioned\', and added that case to my tests. Now it passes."</p>','first-app'],
+ ['About you and your project','How do you know your app gives correct answers?','<p>"I collected 20 notices, wrote down the right answer for each one, and I run them all after every change. At the moment 18 are right. The two that fail have more than one date."</p><p>If you haven\'t done this yet, do it before the interview. Few freshers can answer this question well.</p>','evals'],
+ ['Python','What is the difference between a list and a tuple?','<p>Both keep items in order. A list can be changed after you make it. A tuple cannot.</p><p>Use a list for things that grow, such as chat messages. Use a tuple for a fixed set, such as a pair of coordinates. Because a tuple of fixed values can\'t change, it can also be a dictionary key. A list can\'t.</p>','py-basics'],
+ ['Python','When would you use a dictionary instead of a list?','<p>When you look things up by a label and not by position: a student\'s marks by roll number, for example.</p><p>Finding a key in a dictionary takes about the same time however big it is. Searching a list means checking items one by one.</p>','py-basics'],
+ ['Python','What is the difference between == and is?','<p><code>==</code> asks whether two values are equal. <code>is</code> asks whether they are the very same object in memory.</p><p>Two separate lists with the same items are equal, but one <code>is</code> not the other. In practice, use <code>==</code> for values, and <code>is</code> only for checks such as <code>x is None</code>.</p>','py-basics'],
+ ['Python','Count how often each word appears in a sentence.','<p>Say the plan first, then write:</p><div data-code="z_count" data-title="count.py"></div><p>Then mention what you would ask: should "The" and "the" count as one word? What about commas? Asking this is worth marks.</p>','py-basics'],
+ ['Python','What does try and except do? Why is a bare except bad?','<p>It lets the program continue when a line fails. You put the risky line in <code>try</code> and the plan B in <code>except</code>.</p><p>A bare <code>except:</code> catches everything, including your own spelling mistakes, so real bugs stay hidden. Catch the exact error you expect.</p>','py-files'],
+ ['SQL','What is the difference between WHERE and HAVING?','<p><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups after it.</p><p>"Orders above 600" is WHERE. "Cities with total sales above 1,000" is HAVING, because the total doesn\'t exist until the rows are grouped.</p>','sql-basics'],
+ ['SQL','What is the difference between JOIN and LEFT JOIN?','<p><code>JOIN</code> returns only rows that match in both tables. <code>LEFT JOIN</code> returns every row of the left table, with NULL where there is no match.</p><p>Good example: to find customers who never ordered, LEFT JOIN orders and keep the rows <code>WHERE orders.id IS NULL</code>.</p>','sql-basics'],
+ ['SQL','Find the second highest salary.','<div data-code="z_second" data-lang="sql" data-title="one clear way"></div><p>The inner query finds the highest. The outer one finds the highest below that. It also handles two people sharing the top salary. If there is no second salary, it gives NULL.</p>','sql-basics'],
+ ['Machine learning basics','What is overfitting?','<p>The model memorises the training examples instead of learning the pattern. It does very well on data it has seen, and badly on new data. Like a student who learns last year\'s answers by heart.</p><p>You spot it by keeping some data aside and comparing. More data, a simpler model, or stopping earlier can help.</p>','ml-basics'],
+ ['Machine learning basics','A model is 99% accurate at finding fraud. Is it good?','<p>Not necessarily. If only 1 payment in 100 is fraud, a model that always says "not fraud" is also 99% accurate, and it catches nothing.</p><p>Ask two things. Of the frauds, how many did it catch? That is recall. Of the ones it flagged, how many were really fraud? That is precision.</p>','ml-basics'],
+ ['Machine learning basics','What is the difference between AI, machine learning and generative AI?','<p>AI is the broad idea of machines doing tasks that seem to need intelligence. Machine learning is one way to do it: learning from examples instead of fixed rules. Generative AI is machine learning that creates new text, images or sound.</p>','ml-basics'],
+ ['Working with language models','What is a language model, in simple words?','<p>A program trained on a huge amount of text to predict what comes next, one small piece at a time. After more training to follow instructions, it can answer, summarise and write code.</p><p>Because it predicts likely text, it can sound sure and still be wrong.</p>','generation'],
+ ['Working with language models','What is a token?','<p>The small piece of text a model reads and writes. In English it is about three quarters of a word on average. Hindi and other scripts often need more tokens for the same meaning.</p><p>It matters because you pay per token, and there is a limit on how many the model can take at once.</p>','tokens'],
+ ['Working with language models','Why does a model make things up, and what can you do?','<p>It produces text that is likely, and nothing inside checks it against the truth.</p><p>You can reduce it: give the model the source text, tell it to use only that, allow it to say "not mentioned", show the source to the user, and test it. You can\'t remove it fully, so a person should check important answers.</p>','prompting'],
+ ['Working with language models','What is RAG?','<p>Retrieval-augmented generation. First search your own documents for the parts that matter, then give those parts to the model along with the question.</p><p>"Like an open-book exam: find the right page first, then answer from it." Use it when answers are in private or changing documents.</p>','rag-intro'],
+ ['Working with language models','What is an embedding?','<p>A list of numbers that stands for the meaning of a text. Texts with similar meaning get similar numbers, so "how do I get a refund" lands near "money back policy" even with no words in common.</p><p>RAG systems use this to search by meaning.</p>','embeddings'],
+ ['Working with language models','What is temperature?','<p>A setting for how much the model varies its choice of words. Low means it nearly always picks the most likely word. High means more variety.</p><p>Use low for pulling out facts, higher for ideas. Low temperature doesn\'t make an answer true, and some newer models don\'t let you set it.</p>','generation'],
+ ['Working with language models','What is an AI agent? When would you not use one?','<p>A model in a loop that can use tools: it decides a step, does it, looks at the result, and decides again.</p><p>If you already know the steps, write them as normal code. It is cheaper, faster and easier to test. Use an agent only when the steps really change from case to case.</p>','agents-intro'],
+ ['Being ready for work','What is an API?','<p>A fixed way for one program to ask another for something. Like a waiter: you order from the menu, and the kitchen\'s work stays hidden.</p><p>Give an example from your own work: "My app sends the notice to the model\'s API and gets text back."</p>','llm-apis'],
+ ['Being ready for work','Did you use AI to write this code?','<p>Tell the truth. Most people do.</p><p>"Yes, for some parts. I asked it to explain errors, and it suggested the loading message. I wrote the rules and the tests myself, and I can explain any line. Pick one."</p><p>Only say this if it is true, because they will pick one.</p>','fresher-rounds'],
+];
+let WM=store.get('warm',{});
+function renderWarm(){
+  const groups=[...new Set(WARM.map(w=>w[0]))];
+  $('#view').innerHTML=`<article data-part="6"><header class="lhead"><div class="pagein"><p class="crumbs"><a href="#interview">Interview practice</a> / First-job questions</p><h1>First-job questions</h1>
+    <p class="lsum">${WARM.length} questions a fresher is likely to hear, with answers short enough to say out loud. Start here. The deep questions can wait until these feel easy.</p><p class="lmeta" id="wm-n" role="status"></p></div></header>
+   <div class="pagein"><div class="col"><div class="prose" id="prose"><p>Say your answer first, then open ours. Don't learn the words by heart. Use your own project and your own examples, because the next question will be about them.</p>
+   ${groups.map(g=>`<h2>${g}</h2>${WARM.map((w,i)=>w[0]!==g?'':`<details class="push" id="wm-${i}"><summary><span class="wmk ${WM[i]?'ok':''}" aria-hidden="true"></span><span>${esc(w[1])}</span></summary><div class="ans">${w[2]}<p class="wmf"><label class="tick"><input type="checkbox" data-w="${i}" ${WM[i]?'checked':''}><span>I can say this in my own words</span></label><a href="#${w[3]}">Lesson: ${esc(BYID[w[3]].title)}</a></p></div></details>`).join('')}`).join('')}
+   <div class="call key"><b>All of these feel easy?</b><div><p>Then try the <a href="#interview">deep questions</a>. They go well beyond what most freshers are asked, so don't worry if they are hard.</p></div></div></div></div></div></article>`;
+  hydrate($('#prose'));
+  const upd=()=>{ const n=Object.keys(WM).length; $('#wm-n').textContent=n?`You can say ${n} of ${WARM.length}.`:'Tick the ones you can say in your own words. Saved in this browser.'; };
+  $$('[data-w]').forEach(c=>c.onchange=()=>{ const i=c.dataset.w; if(c.checked) WM[i]=1; else delete WM[i]; store.set('warm',WM); $(`#wm-${i} .wmk`).classList.toggle('ok',c.checked); upd(); }); upd();
+}
+code({
+ z_count:R`
+def count_words(sentence):
+    counts = {}
+    for word in sentence.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(count_words("the cat saw the dog"))`,
+ z_second:R`
+SELECT MAX(salary) FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);`});
+META.z_count={out:"{'the': 2, 'cat': 1, 'saw': 1, 'dog': 1}"};
+GLOSSARY.push(
+ ["API", "A fixed way for one program to ask another for something.", "first-app"],
+ ["API key", "A password that lets your program use a service. Keep it out of your code.", "first-app"],
+ ["Commit", "A saved point in your project's history, with a short note.", "git-basics"],
+ ["Deploy", "Putting your app on a server so that other people can use it.", "first-app"],
+ ["Dictionary", "A Python value that stores things under labels, like a filled form.", "py-basics"],
+ ["JOIN", "Combining rows of two tables that share a value, such as a customer id.", "sql-basics"],
+ ["JSON", "Text shaped like lists and dictionaries, which programs send to each other.", "py-files"],
+ ["Library", "Code someone else wrote that you can install and use.", "first-app"],
+ ["Repository", "A project folder whose history Git keeps.", "git-basics"],
+);
+COURSE.unshift(COURSE.splice(COURSE.findIndex(t=>t.id==='t-zero'),1)[0]);
+PATHS.find(p=>p.id==='new').name='I am new to AI';
+PATHS.unshift({id:'grad',name:'I am starting from zero',who:'You just graduated, or never really coded, and you want a job.',ids:['zero-plan',...WEEKS.flatMap(w=>w[1])]});
+/* ===== END CONTENT 7 ===== */
+
 /* ===================== INTERVIEW PRACTICE ===================== */
 /* {id, part, q, setup, checks, mins, open, push:[[follow-up, answer]], weak, strong, refs:[lesson ids], src:[[title,url]]} */
 const IV = [];
@@ -6930,12 +7617,13 @@ function renderInterview(){
   $('#view').innerHTML=`<article data-part="1"><header class="lhead"><div class="pagein"><h1>Interview practice</h1>
     <p class="lsum">${IV.length} questions, and the ${pushes} follow-ups that come after your first good answer. Interviewers keep asking why until you run out, so each page keeps going too: derivations, estimates, code and failures.</p>
     <p class="lmeta">${rated?`You have rated ${rated} of ${IV.length}, and could answer ${yes}.`:'Nothing rated yet.'}</p></div></header>
-   <div class="pagein"><div class="col ivhow"><h2>How to practise</h2>
+   <div class="pagein"><section class="ivhome" data-part="6"><div><h2>Looking for your first job?</h2><p>Start with ${WARM.length} questions a fresher is likely to hear, with answers short enough to say out loud. The questions further down are harder than most fresher interviews.</p></div><a class="btn pri" href="#warmup">First-job questions</a></section>
+    <div class="col ivhow"><h2>How to practise the deep questions</h2>
      <ol><li>Read the question and answer it <strong>out loud</strong>, or write it down, before you open anything. Two minutes is enough.</li>
      <li>Open the first answer and compare. Then take the follow-ups one at a time, answering each before you look.</li>
      <li>Rate yourself at the end. "Pick one for me" chooses among the questions you couldn't answer fully yet.</li></ol>
      <button class="btn pri" id="ivpick">Pick one for me</button></div>
-    ${PARTS.map((p,pi)=>{ const qs=IV.filter(q=>q.part===pi+1); return `<section class="part" data-part="${pi+1}"><div class="part-h"><h3>${p.name}</h3><span>${qs.length} questions, ${hrs(qs.reduce((a,q)=>a+q.mins,0))}</span></div>
+    ${PARTS.filter(p=>IV.some(q=>q.part===p.k)).map(p=>{ const qs=IV.filter(q=>q.part===p.k); return `<section class="part" data-part="${p.k}"><div class="part-h"><h3>${p.name}</h3><span>${qs.length} questions, ${hrs(qs.reduce((a,q)=>a+q.mins,0))}</span></div>
      <ul class="ivl">${qs.map(q=>`<li><a class="lrow ${IVR[q.id]===2?'ok':''}" href="#interview-${q.id}"><span class="dot"></span><span><b>${q.q}</b><span class="ivs">${q.push.length} follow-ups, ${q.mins} min</span></span><small>${IVR[q.id]!=null?({0:'Not yet',1:'Partly',2:'Can answer'})[IVR[q.id]]:''}</small></a></li>`).join('')}</ul></section>`; }).join('')}
    </div></article>`;
   $('#ivpick').onclick=()=>{ location.hash='interview-'+ivPick().id; };

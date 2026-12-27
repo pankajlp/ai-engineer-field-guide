@@ -11,6 +11,7 @@ An interactive course on building with large language models, in one HTML file.
 - **23 coding exercises** that run real Python in the browser and check your answer, with hints and solutions
 - **Interactive labs and diagrams** for the ideas that are easier to see than to read
 - **Quizzes with spaced review**: questions come back after 1, 3, 7 and 21 days
+- **Interview practice**: 18 questions with 91 follow-ups, each answered in depth with derivations, estimates and tested code
 - **Four learning paths**, a glossary and search
 
 Progress is saved in your browser only. There are no accounts and no tracking.

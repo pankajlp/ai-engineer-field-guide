@@ -171,7 +171,6 @@ a.ok .dot,.lrow.ok .dot{opacity:1;background:currentColor;box-shadow:inset 0 0 0
 .lrow b{font-weight:600}
 .lrow small{font-size:14.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .lrow.nxt{background:var(--part);color:var(--on-part)}.lrow.nxt small{color:inherit}
-.lrow.off{color:var(--ink-3)}.lrow.off b{font-weight:400}.lrow.off .dot{visibility:hidden}
 
 /* ---------- lesson ---------- */
 .lhead{background:var(--part);color:var(--on-part);padding-block:26px 30px}
@@ -430,6 +429,14 @@ textarea.inp{font:15px/1.55 var(--f-mono);resize:vertical}
 .tick input{flex:none;width:18px;height:18px;margin:0;transform:translateY(3px);accent-color:var(--ink)}
 .weeks .tick{padding-bottom:2px}.weeks .tick b{display:block}
 .weeks .tick b::before{counter-increment:w;content:"Week " counter(w) ": "}
+.rest{margin-top:34px}.rest>summary{cursor:pointer;font-weight:600;padding:12px 16px;border-block:1.5px solid var(--line-2)}.rest>summary:hover{background:var(--sunk)}
+.rail .rest{margin-top:16px}.rail .rest>summary{font-size:15.5px;padding:8px 18px}
+.prose .check{border-left:8px solid var(--part);padding:2px 0 2px 14px}
+.prose .lab .gt-goals{list-style:none;margin:0 0 12px;padding:0}.prose .lab .gt-goals li{display:flex;gap:10px;margin:0;padding:3px 0;font-size:16px}.gt-goals .wmk{flex:none;align-self:flex-start;margin-top:4px}
+.prose .gt-out{background:var(--sunk);border-radius:3px;padding:12px 14px;min-height:120px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.gt-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.gt-in label{font-weight:600}.gt-in input{flex:1 1 220px;min-width:0;font-size:16px;padding:8px 10px;border:1.5px solid var(--line-2);border-radius:3px;background:var(--surface);color:var(--ink)}
+.gt-say{min-height:1.5em;margin:10px 0 0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tt-n{margin:0;color:var(--ink-2)}.tt-h{font-size:24px;font-weight:700;margin:0}.tt-c{font-size:30px;font-variant-numeric:tabular-nums;margin:6px 0 12px;min-height:1.3em}
 .wmk{width:16px;height:16px;border:2px solid var(--ink-2);border-radius:2px;align-self:center}
 .wmk.ok{background:var(--part);border-color:var(--ink)}
 .wmf{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;justify-content:space-between}
@@ -559,21 +566,24 @@ function indexCourse(){
 /* ===== sidebar ===== */
 let openTrack = store.get('open', null);
 function renderRail(cur){
-  const nav=$('#nav'); const total=LESSONS.length, done=LESSONS.filter(l=>DONE.has(l.id)).length;
-  $('#meter-n').textContent = done? `${done} of ${total} lessons done` : `${total} lessons, none done yet`;
+  const path=PATHS.find(p=>p.id===store.get('path','')), mine=path?path.ids.map(i=>BYID[i]):LESSONS;
+  const nav=$('#nav'); const total=mine.length, done=mine.filter(l=>DONE.has(l.id)).length, where=path?' in your path':'';
+  $('#meter-n').textContent = done? `${done} of ${total} lessons done${where}` : `${total} lessons${where}, none done yet`;
   $('#tb-prog').textContent = `${done}/${total}`;
-  $('#cells').innerHTML=LESSONS.map(l=>`<i data-part="${l.track.part}" class="${DONE.has(l.id)?'on':''}"></i>`).join('');
+  $('#cells').innerHTML=mine.map(l=>`<i data-part="${l.track.part}" class="${DONE.has(l.id)?'on':''}"></i>`).join('');
   const curT = cur&&cur.track ? cur.track.id : null, due=dueKeys().length;
+  const item=l=>`<li><a href="#${l.id}" class="${cur&&cur.id===l.id?'on':''} ${DONE.has(l.id)?'ok':''}" ${cur&&cur.id===l.id?'aria-current="page"':''}><span class="dot"></span><span>${esc(l.title)}</span></a></li>`;
   nav.innerHTML = `<a class="nav-home ${!cur?'on':''}" href="#home">Contents</a>
    <a class="nav-home ${cur==='review'?'on':''}" href="#review">Review questions${due?`<span class="badge" title="due now">${due}</span>`:''}</a>
    <a class="nav-home ${cur==='glossary'?'on':''}" href="#glossary">Glossary</a>
    <a class="nav-home ${cur==='interview'?'on':''}" href="#interview" ${cur==='interview'?'aria-current="page"':''}>Interview practice</a>` +
+   (path?`<div class="navpart mine" data-part="${path.id==='grad'?5:2}"><p>Your path: ${esc(path.name)}</p><div class="trk open"><ul>${mine.map(item).join('')}</ul></div></div><details class="rest" ${curT&&!path.ids.includes(cur.id)?'open':''}><summary>All ${LESSONS.length} lessons</summary>`:'') +
    PARTS.map((p,pi)=>`<div class="navpart" data-part="${p.k}"><p>${p.name}</p>${p.tracks.map(id=>COURSE.find(t=>t.id===id)).map(t=>{
     const d=t.lessons.filter(l=>DONE.has(l.id)).length; const open = t.id===curT || t.id===openTrack;
     return `<div class="trk ${open?'open':''} ${d===t.lessons.length?'done':''}" data-t="${t.id}">
       <button aria-expanded="${open}"><span class="trk-name">${esc(t.title)}</span>${d?`<span class="trk-count">${d}/${t.lessons.length}</span>`:''}</button>
-      <ul>${t.lessons.map(l=>`<li><a href="#${l.id}" class="${cur&&cur.id===l.id?'on':''} ${DONE.has(l.id)?'ok':''}" ${cur&&cur.id===l.id?'aria-current="page"':''}><span class="dot"></span><span>${esc(l.title)}</span></a></li>`).join('')}</ul></div>`;
-   }).join('')}</div>`).join('');
+      <ul>${t.lessons.map(item).join('')}</ul></div>`;
+   }).join('')}</div>`).join('')+(path?'</details>':'');
   $$('.trk>button',nav).forEach(b=>b.onclick=()=>{ const tr=b.parentElement; const o=!tr.classList.contains('open'); tr.classList.toggle('open',o); b.setAttribute('aria-expanded',o); if(o){openTrack=tr.dataset.t; store.set('open',openTrack);} });
 }
 
@@ -608,24 +618,32 @@ function renderGen(el){
   draw();
 }
 const hrs=m=>{ const n=Math.round(m/60); return `about ${n} hour${n===1?'':'s'}`; };
+/* the contents, one block for each part; keep(l) picks the lessons */
+function partList(keep,row){ return PARTS.map(p=>{ const ts=p.tracks.map(id=>COURSE.find(t=>t.id===id)).filter(t=>t.lessons.some(keep)), ls=ts.flatMap(t=>t.lessons.filter(keep)); return !ls.length?'':`<section class="part" data-part="${p.k}"><div class="part-h"><h3>${p.name}</h3><span>${ls.length} lesson${ls.length===1?'':'s'}, ${hrs(ls.reduce((a,l)=>a+(l.mins||10),0))}</span></div>
+     ${ts.map(t=>`<div class="ctrk"><div><h4>${esc(t.title)}</h4><p>${esc(t.blurb)}</p></div><ul>${t.lessons.filter(keep).map(row).join('')}</ul></div>`).join('')}</section>`; }).join(''); }
+/* the beginner path is shown week by week, the others by part */
+function pathList(path,row){ if(path.id!=='grad') return partList(l=>path.ids.includes(l.id),row);
+  return `<section class="part" data-part="5"><div class="part-h"><h3>Your 12 weeks</h3><span>about 10 hours a week</span></div>
+   <div class="ctrk"><div><h4>Before you begin</h4><p>What to aim for, what to skip, and the plan itself.</p></div><ul>${row(BYID['zero-plan'])}</ul></div>
+   ${WEEKS.map(([t,ids,res],i)=>`<div class="ctrk"><div><h4>Week ${i+1}: ${t}</h4><p>Result: ${res}.</p></div><ul>${ids.map(x=>row(BYID[x])).join('')}</ul></div>`).join('')}</section>`; }
 function renderHome(){
   const done=LESSONS.filter(l=>DONE.has(l.id)).length, seen=done||store.get('last','');
-  const path=PATHS.find(p=>p.id===store.get('path','')), inPath=l=>!path||path.ids.includes(l.id);
+  const path=PATHS.find(p=>p.id===store.get('path',''));
   const pnext=path&&path.ids.map(i=>BYID[i]).find(l=>!DONE.has(l.id));
   const lastL=BYID[store.get('last','')];
   const next=pnext||(lastL&&!DONE.has(lastL.id)?lastL:null)||LESSONS.find(l=>!DONE.has(l.id)&&l.track.id!=='t-zero')||LESSONS[0];
   const nEx=Object.values(EXTRA).filter(e=>e.ex).length+Object.keys(MINI).length, mins=ls=>ls.reduce((a,l)=>a+(l.mins||10),0);
+  const row=l=>`<li><a class="lrow ${DONE.has(l.id)?'ok':''} ${l===next?'nxt':''}" href="#${l.id}"><span class="dot"></span><b>${esc(l.title)}</b><small>${l===next?(seen?'Continue here':'Start here'):DONE.has(l.id)?'Done':l.mins+' min'}</small></a></li>`;
   $('#view').innerHTML=`<section class="cover"><div class="pagein">
     <h1>Learn to build with language models</h1>
     <div class="cover-say"><p>${LESSONS.length} lessons in plain words, from your first line of Python to agents running in production. You try each idea in the page, then write the Python yourself in ${nEx} exercises. Free, with no account.</p>
      <div class="cover-go"><a class="btn pri" href="#${next.id}">${seen?'Continue':'Start'}: ${esc(next.title)}</a>${path&&path.id==='grad'?'':'<a class="btn" id="zero" href="#zero-plan">New to coding? Start from zero</a>'}</div></div>
     <div class="gen" id="gen"></div></div></section>
    <div class="pagein">
-    <div class="sec-h"><h2 id="contents">Contents</h2><p>Read it in order, or say where you are starting from and the lessons you need will stand out.</p></div>
+    <div class="sec-h"><h2 id="contents">Contents</h2><p>Read it in order, or say where you are starting from and see only the lessons you need.</p></div>
     <fieldset class="paths" aria-label="Where are you starting from?">${[{id:'',name:'Show everything'},...PATHS].map(p=>`<label><input type="radio" name="path" value="${p.id}" ${(path?path.id:'')===p.id?'checked':''}><span>${esc(p.name)}</span></label>`).join('')}</fieldset>
-    ${path?`<p class="pathsay">${esc(path.who)} ${path.ids.length} lessons, ${hrs(mins(path.ids.map(i=>BYID[i])))}. ${path.ids.filter(i=>DONE.has(i)).length||'None'} done so far.</p>`:''}
-    ${PARTS.map((p,pi)=>{ const ts=p.tracks.map(id=>COURSE.find(t=>t.id===id)), ls=ts.flatMap(t=>t.lessons); return `<section class="part" data-part="${p.k}"><div class="part-h"><h3>${p.name}</h3><span>${ls.length} lessons, ${hrs(mins(ls))}</span></div>
-     ${ts.map(t=>`<div class="ctrk"><div><h4>${esc(t.title)}</h4><p>${esc(t.blurb)}</p></div><ul>${t.lessons.map(l=>`<li><a class="lrow ${DONE.has(l.id)?'ok':''} ${l===next?'nxt':''} ${inPath(l)?'':'off'}" href="#${l.id}"><span class="dot"></span><b>${esc(l.title)}</b><small>${l===next?(seen?'Continue here':'Start here'):DONE.has(l.id)?'Done':l.mins+' min'}</small></a></li>`).join('')}</ul></div>`).join('')}</section>`; }).join('')}
+    ${path?`<p class="pathsay">${esc(path.who)} ${path.ids.length} lessons, ${hrs(mins(path.ids.map(i=>BYID[i])))}${path.id==='grad'?' of lessons. The rest of the 12 weeks is practice and building':''}. ${path.ids.filter(i=>DONE.has(i)).length||'None'} done so far.</p>`:''}
+    ${path?pathList(path,row)+`<details class="rest"><summary>Show the other ${LESSONS.length-path.ids.length} lessons</summary>${partList(l=>!path.ids.includes(l.id),row)}</details>`:partList(()=>true,row)}
     <section class="ivhome"><div><h2>Interview practice</h2><p><a href="#warmup">${WARM.length} first-job questions</a> with short answers, then ${IV.length} hard ones with the follow-ups that come after a good answer.</p></div><a class="btn pri" href="#interview">Practise a question</a></section>
    </div>`;
   renderGen($('#gen'));
@@ -664,6 +682,7 @@ function renderLesson(l){
   hydrate($('#prose'));
   $$('#prose [data-mini]').forEach(e=>renderExercise({id:l.id+':'+e.dataset.mini}, MINI[e.dataset.mini], e));
   if(X.ex) renderExercise(l, X.ex, $('#exr'));
+  $$('#prose [data-jump]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=$$('#prose h2').find(x=>x.textContent===a.dataset.jump); if(t) t.scrollIntoView(); });
   // toc
   const hs=$$('#prose h2:not(.no)'); $('#toc').innerHTML = hs.map((x,i)=>{ x.id='s'+i; return `<li><a href="#${l.id}" data-s="s${i}">${esc(x.textContent)}</a></li>`; }).join('') + (l.quiz&&l.quiz.length?`<li><a href="#${l.id}" data-s="quiz">Check yourself</a></li>`:'');
   const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -806,7 +825,7 @@ function renderExercise(l, ex, el){
    <div class="bd"><div class="row"><button class="btn sm pri" id="ex-check">Check my answer</button><button class="btn sm" id="ex-run">Just run it</button><button class="btn sm" id="ex-stop" hidden>Stop</button><button class="btn sm" id="ex-hint">Hint</button><button class="btn sm" id="ex-sol">Show solution</button><button class="btn sm" id="ex-reset">Start over</button></div>
    <p class="small" id="ex-tip" style="margin:9px 0 0">Real Python, running in your browser. The first run downloads it (about 10 MB). Tab indents; press Esc then Tab to leave the box.</p>
    <div id="ex-hints" role="status"></div><pre class="out" id="ex-out" role="status" hidden></pre><div id="ex-solb"></div></div>`;
-  el.replaceWith(box);
+  el.replaceWith(box); if($('.exr')!==box){ $('#ex-tip',box).remove(); $('textarea',box).removeAttribute('aria-describedby'); }
   const q=i=>$('#ex-'+i,box), ta=q('src'), out=q('out'); ta.value=drafts[l.id]||start; let hints=0, esc1=false, timer=0;
   const save=()=>{ const d=store.get('drafts',{}); if(ta.value.trim()===start) delete d[l.id]; else d[l.id]=ta.value; store.set('drafts',d); };
   ta.oninput=save;
@@ -868,6 +887,7 @@ function setupSearch(){
 function route(){
   const id=(location.hash||'').slice(1);
   const l=BYID[id];
+  if(id==='zero-plan'&&store.get('path',null)===null) store.set('path','grad');   // came here first: show the short list
   if(l){ renderLesson(l); renderRail(l); $('#tb-title').textContent=l.title; window.scrollTo(0,0); }
   else if(id==='review'){ renderReview(); renderRail('review'); $('#tb-title').textContent='Review questions'; window.scrollTo(0,0); }
   else if(id==='glossary'){ renderGlossary(); renderRail('glossary'); $('#tb-title').textContent='Glossary'; window.scrollTo(0,0); }
@@ -885,7 +905,7 @@ function boot(){
   $('#menu').onclick=openRail; $('#scrim').onclick=closeRail;
   $('#theme').onclick=()=>{ const r=document.documentElement; const curDark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme=curDark?'light':'dark'; store.set('theme',r.dataset.theme); };
   const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th;
-  $('#reset').onclick=()=>{ const b=$('#reset'); if(b.dataset.arm){ DONE=new Set(); QUIZ={}; BOX={}; EXOK={}; saveDone(); store.set('quiz',QUIZ); store.set('box',BOX); store.set('exok',EXOK); store.set('drafts',{}); store.set('skills',{}); IVR={}; IVN={}; store.set('iv',IVR); store.set('ivnotes',IVN); TICKS={}; WM={}; store.set('ticks',TICKS); store.set('warm',WM); store.set('path',''); b.textContent='Reset progress'; delete b.dataset.arm; route(); toast('Progress cleared'); } else { b.dataset.arm=1; b.textContent='Click again to confirm'; setTimeout(()=>{ b.textContent='Reset progress'; delete b.dataset.arm; },3000);} };
+  $('#reset').onclick=()=>{ const b=$('#reset'); if(b.dataset.arm){ DONE=new Set(); QUIZ={}; BOX={}; EXOK={}; saveDone(); store.set('quiz',QUIZ); store.set('box',BOX); store.set('exok',EXOK); store.set('drafts',{}); store.set('skills',{}); IVR={}; IVN={}; store.set('iv',IVR); store.set('ivnotes',IVN); TICKS={}; WM={}; store.set('ticks',TICKS); store.set('warm',WM); store.set('path',null); b.textContent='Reset progress'; delete b.dataset.arm; route(); toast('Progress cleared'); } else { b.dataset.arm=1; b.textContent='Click again to confirm'; setTimeout(()=>{ b.textContent='Reset progress'; delete b.dataset.arm; },3000);} };
   window.addEventListener('hashchange',route); route();
 }
 /* ===================== WIDGETS A: math, ML, LLM internals ===================== */
@@ -6034,7 +6054,7 @@ track({id:'t-zero', code:'S', title:'First steps', level:'start here', blurb:'Fo
   <ul><li><strong>Heavy maths.</strong> School-level averages, percentages and graphs are enough to start.</li>
   <li><strong>A powerful laptop.</strong> The model runs on someone else's computer. 8 GB of memory is fine, and 4 GB works if you write code in a browser with <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab</a>.</li>
   <li><strong>Expensive courses and certificates.</strong> A working project tells an employer more. Never borrow money for a "job guarantee" course.</li>
-  <li><strong>Most of this site, for now.</strong> You need about half of the lessons. The plan below picks them.</li></ul>
+  <li><strong>Most of this site, for now.</strong> You need fewer than half of the lessons. The plan below picks them, and the contents page and menu show only those until you ask for more.</li></ul>
   <h2>Your 12 weeks</h2>
   <p>This assumes about 10 hours a week. If you have a job or family duties, take 20 weeks. Tick each week when its result exists, not when you have finished reading.</p>
   <div data-widget="weekplan"></div>
@@ -6110,6 +6130,26 @@ track({id:'t-zero', code:'S', title:'First steps', level:'start here', blurb:'Fo
    {q:'A program fails with a long message. Where do you look first?',o:['The first line','The last line','The longest line','Nowhere, just run it again'],a:1,why:'The last line names the error. The lines above show where it happened.'},
    {q:'What does json.loads do?',o:['Loads a file from the internet','Turns JSON text into Python data','Turns Python data into JSON text','Checks spelling in a JSON file'],a:1,why:'loads means "load from string". dumps goes the other way.'}]},
 
+ {id:'py-ten', title:'Ten small problems', mins:120, tags:['python','practice','coding round','interview','beginner'],
+  summary:'You learn to code by getting stuck and getting out again. These ten are the kind of easy problem a fresher coding test may use. Do two a day, not all at once.',
+  goals:['Write a loop with a condition without looking it up','Count and group things with a dictionary','Think about the odd cases: empty, one item, repeats'],
+  body:`<h2>How to work</h2>
+  <ol><li>Read the problem, and say in plain words what must happen.</li>
+  <li>Try for 15 minutes before you open a hint. Being stuck is the exercise.</li>
+  <li>If you open the solution, close it, wait an hour, and write it again from memory.</li></ol>
+  <p>Each check also tries an awkward input, such as an empty list. Interviewers do the same.</p>
+  <h2>Loops and conditions</h2>
+  ${['even','max','vowel'].map(k=>`<div data-mini="ten-${k}"></div>`).join('')}
+  <h2>Working with text</h2>
+  ${['rev','pal'].map(k=>`<div data-mini="ten-${k}"></div>`).join('')}
+  <h2>Counting and collecting</h2>
+  ${['votes','dup'].map(k=>`<div data-mini="ten-${k}"></div>`).join('')}
+  <h2>The ones people slip on</h2>
+  ${['fizz','second','group'].map(k=>`<div data-mini="ten-${k}"></div>`).join('')}`,
+  quiz:[
+   {q:'Your function works for [3, 8, 5]. What should you try next?',o:['[4, 9, 6]','An empty list, one item, and repeats','A list of a million numbers','Nothing, it works'],a:1,why:'A similar list tells you nothing new. Odd inputs are where code breaks, and where interviewers look.'},
+   {q:'You looked at the solution after ten minutes. What makes it useful?',o:['Copying it into your notes','Closing it and writing it again later from memory','Moving to the next problem','Learning it word for word'],a:1,why:'Writing it from memory shows whether you understood it.'}]},
+
  {id:'git-basics', title:'Git and GitHub: show your work', mins:25, tags:['git','github','beginner','terminal'],
   summary:'Git remembers every version of your code. GitHub puts it online, where an employer can see it. For a fresher, a tidy GitHub page is proof that you can really build something.',
   goals:['Save your work with Git','Put a project on GitHub without leaking a secret','Write a README that a busy person will read'],
@@ -6124,6 +6164,7 @@ track({id:'t-zero', code:'S', title:'First steps', level:'start here', blurb:'Fo
   <div data-code="z_ignore" data-lang="text" data-title=".gitignore"></div>
   <p>Then create an empty repository on GitHub, copy its address, and run:</p>
   <div data-code="z_git1" data-lang="bash" data-title="terminal, inside your project folder"></div>
+  <div data-widget="gitpractice"></div>
   <h2>Every day after that</h2>
   <div data-code="z_git2" data-lang="bash" data-title="terminal"></div>
   <p>Write notes that say what changed: "Handle empty notice", not "update". Commit small pieces often.</p>
@@ -6135,7 +6176,7 @@ track({id:'t-zero', code:'S', title:'First steps', level:'start here', blurb:'Fo
    {q:'You pushed an API key to GitHub by mistake. What comes first?',o:['Delete the file and push again','Make the repository private','Cancel the key and create a new one','Ask GitHub support to help'],a:2,why:'Someone may already have copied it. Only cancelling the key makes the copy useless.'},
    {q:'Which commit note is best?',o:['update','final final 2','Show a warning when the notice is empty','changes as discussed'],a:2,why:'A good note tells the reader what changed without opening the code.'}]},
 
- {id:'first-app', title:'Your first AI app, free and online', mins:45, tags:['beginner','project','streamlit','free api key','gemini','groq'],
+ {id:'first-app', title:'Your first AI app, free and online', mins:90, tags:['beginner','project','streamlit','free api key','gemini','groq'],
   summary:'You will build an app that reads an official notice and explains it in simple English, test it, and put it online with a link you can send to anyone. No payment card needed.',
   goals:['Get a free API key and call a model','Turn the call into a small web app','Check that it works, with a number','Put it online'],
   body:`<h2>What you are building</h2>
@@ -6148,19 +6189,30 @@ track({id:'t-zero', code:'S', title:'First steps', level:'start here', blurb:'Fo
   <tr><td><a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a></td><td>Running a small model on your own computer. No key, no internet</td><td>Slow on an old laptop. Try it only with 8 GB of memory or more</td></tr></tbody></table>
   <div class="call warn"><b>Never send private data</b><div><p>No Aadhaar numbers, marksheets, bank details or other people's information. Use public notices only.</p></div></div>
   <h2>Step 2: make one call</h2>
+  <p>First make the folder and install the two libraries. Installing takes a few minutes.</p>
   <div data-code="z_setup_mac,z_setup_win" data-labels="Mac or Linux,Windows" data-lang="bash,powershell" data-title="terminal"></div>
+  <p class="check"><strong>You should see</strong> <code>(.venv)</code> at the start of the terminal line. On Windows, "running scripts is disabled" means you skipped the <code>Set-ExecutionPolicy</code> line. It changes only this one window.</p>
+  <p>Open the <code>notice-explainer</code> folder in VS Code with File, Open Folder. Make two files there. The first one protects your key, so make it before anything else:</p>
+  <div data-code="z_ignore" data-lang="text" data-title=".gitignore"></div>
   <div data-code="z_hello" data-title="hello.py"></div>
+  <p>Now give the terminal your key, and run the file:</p>
+  <div data-code="z_run_mac,z_run_win" data-labels="Mac or Linux,Windows" data-lang="bash,powershell" data-title="same terminal"></div>
+  <p class="check"><strong>You should see</strong> one sentence about what an API is. If you see an error, go to <a href="#first-app" data-jump="When it doesn't work">When it doesn't work</a> below.</p>
   <p>There are two messages, and each one is a dictionary. The <code>system</code> message sets the rules. The <code>user</code> message is the question. That is the heart of every AI app.</p>
+  <div data-mini="msgs"></div>
   <h2>Step 3: turn it into an app</h2>
-  <p><strong>Streamlit</strong> makes a web page from Python, so you don't need HTML yet. Put your key in a file called <code>.streamlit/secrets.toml</code>, which your <code>.gitignore</code> already hides.</p>
+  <p><strong>Streamlit</strong> makes a web page from Python, so you don't need HTML yet. It reads the key from a file. In VS Code, choose New File and type the whole name, <code>.streamlit/secrets.toml</code>. That makes the folder too. Your <code>.gitignore</code> already hides it.</p>
   <div data-code="z_secrets" data-lang="text" data-title=".streamlit/secrets.toml"></div>
   <div data-code="z_app" data-title="app.py"></div>
+  <p class="check"><strong>You should see</strong> a page with a text box. Paste a real notice from your college, and check the date it gives you.</p>
   <p>Look at three choices here. An interviewer can ask about each one:</p>
   <ul><li>The rules say <strong>use only what the notice says</strong>, and give the model a way out: "Not mentioned". Without that, it may invent a date.</li>
   <li>The app checks for empty and very long text <strong>before</strong> calling the model.</li>
   <li>When the call fails, the user sees a clear message. The technical detail goes to the logs.</li></ul>
   <h2>Step 4: check it, with a number</h2>
   <p>This is what most beginners skip. Take notices where you already know the answer, and count how many the app gets right.</p>
+  <div data-mini="score"></div>
+  <p>Now the real thing, with your model:</p>
   <div data-code="z_check" data-title="check.py"></div>
   <p>Now add cases until you have 20, including hard ones: a notice with two dates, one with no date, one in Hindi. When one fails, change the rules and run everything again. The word for this is <strong>evaluation</strong>. Being able to talk about it will set you apart from most freshers.</p>
   <h2>Step 5: put it online</h2>
@@ -6169,6 +6221,21 @@ track({id:'t-zero', code:'S', title:'First steps', level:'start here', blurb:'Fo
   <li>Sign in at <a href="https://share.streamlit.io" target="_blank" rel="noopener">share.streamlit.io</a> with GitHub, and choose your repository and <code>app.py</code>.</li>
   <li>Open "Advanced settings" and paste the contents of <code>secrets.toml</code> into the Secrets box. Then deploy.</li></ol>
   <p>The app goes to sleep after 12 hours with no visitors, and anyone can wake it with one click. Open it yourself before an interview. Everyone who has the link uses your free limit, so don't post it everywhere.</p>
+  <p class="check"><strong>You should see</strong> your app at an address ending in <code>.streamlit.app</code>. Open it on a phone that is not signed in to anything. If it works there, it works for an interviewer.</p>
+  <h2>When it doesn't work</h2>
+  <p>Something will go wrong the first time. That is normal. Look at the <strong>last line</strong> in the terminal:</p>
+  <table><thead><tr><th>You see</th><th>What to do</th></tr></thead><tbody>
+  <tr><td><code>can't open file ... hello.py</code></td><td>The file is not in this folder. Type <code>ls</code> to see what is here, and check where you saved it</td></tr>
+  <tr><td><code>No module named 'openai'</code></td><td><code>(.venv)</code> is missing. Run the activate line again</td></tr>
+  <tr><td><code>KeyError: 'API_KEY'</code></td><td>This terminal does not have your key. You must set it again in every new window</td></tr>
+  <tr><td><code>Error code: 400</code></td><td>With Gemini, this is what a wrong key looks like. Copy the whole key again, without spaces</td></tr>
+  <tr><td><code>Error code: 401</code></td><td>Groq's way of saying the key is wrong. Also check that key and address belong to the same company</td></tr>
+  <tr><td><code>Error code: 404</code></td><td>Usually the model name. Models get retired. Pick a current free one from the provider's page and set <code>MODEL</code></td></tr>
+  <tr><td><code>Error code: 429</code></td><td>You used up the free limit. Wait a minute. If it still fails, try tomorrow</td></tr>
+  <tr><td><code>No secrets found</code></td><td>Streamlit can't find <code>.streamlit/secrets.toml</code>. The folder name starts with a dot, and it must be next to <code>app.py</code></td></tr>
+  <tr><td>The app says "could not answer"</td><td>The reason is in the terminal. Online, click "Manage app" to see the logs</td></tr></tbody></table>
+  <p><strong>Coming back tomorrow?</strong> A new terminal forgets both the environment and the key:</p>
+  <div data-code="z_back_mac,z_back_win" data-labels="Mac or Linux,Windows" data-lang="bash,powershell" data-title="terminal, each new day"></div>
   <h2>Following the other lessons for free</h2>
   <p>Many samples in this guide use Claude, which is paid. The ideas are the same for every model. Read the sample, then try the idea with the client from <code>hello.py</code>. Tool calling and structured output also work with this client, though some details differ between providers. The exercises and labs inside the lessons need no key at all.</p>`,
   quiz:[
@@ -6256,6 +6323,7 @@ track({id:'t-job', code:'J', title:'Resume, search and interviews', level:'caree
   <li>Someone asking for an OTP, a bank password, or the use of your bank account</li></ul>
   <p>To check an offer, find the company's own website yourself and call or email the address you find there. Don't use the number in the message.</p>
   <div class="call warn"><b>Already paid?</b><div><p>In India, call <strong>1930</strong> at once and report it at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. Tell your bank too. Speed matters. Don't be ashamed: it happens to careful people.</p></div></div>
+  <div data-widget="offers"></div>
   <h2>Read before you sign</h2>
   <p>Some companies ask for a <strong>service bond</strong>: you pay if you leave early. Ask how long it lasts and how much you would pay, and get it in writing. Don't hand over your original certificates to keep. If a "training period" is unpaid, ask when pay starts, and get that in writing too.</p>`,
   quiz:[
@@ -6280,6 +6348,7 @@ track({id:'t-job', code:'J', title:'Resume, search and interviews', level:'caree
   <li><strong>What went wrong.</strong> "It invented a date when there was none. I added a rule and a test for that."</li>
   <li><strong>What you would do next.</strong> One thing, with a reason.</li></ol>
   <p>Part four is where you win. Someone who copied a project has no such story.</p>
+  <div data-widget="talktimer"></div>
   <div class="call tip"><b>Practise out loud</b><div><p>Record yourself on your phone and listen once. If speaking in English makes you nervous, practise the same five parts every day for a week. Simple, slow English is completely fine.</p></div></div>
   <h2>When you don't know</h2>
   <p>Don't guess with confidence. Say what you know, then how you would find out: "I haven't used that. I know it stores vectors for search. I would read the quick-start and try it on ten documents." Interviewers expect gaps in a fresher. Pretending worries them more.</p>
@@ -6404,16 +6473,28 @@ git push`,
 mkdir notice-explainer && cd notice-explainer
 python3 -m venv .venv
 source .venv/bin/activate
-pip install openai streamlit
+pip install openai streamlit`,
+ z_run_mac:R`
 export API_KEY="paste-your-key-here"
 python hello.py`,
+ z_run_win:R`
+$env:API_KEY = "paste-your-key-here"
+python hello.py`,
+ z_back_mac:R`
+cd notice-explainer
+source .venv/bin/activate
+export API_KEY="paste-your-key-here"`,
+ z_back_win:R`
+cd notice-explainer
+Set-ExecutionPolicy -Scope Process RemoteSigned -Force
+.venv\Scripts\Activate.ps1
+$env:API_KEY = "paste-your-key-here"`,
  z_setup_win:R`
 mkdir notice-explainer; cd notice-explainer
 python -m venv .venv
+Set-ExecutionPolicy -Scope Process RemoteSigned -Force
 .venv\Scripts\Activate.ps1
-pip install openai streamlit
-$env:API_KEY = "paste-your-key-here"
-python hello.py`,
+pip install openai streamlit`,
  z_secrets:R`
 API_KEY = "paste-your-key-here"
 
@@ -6512,7 +6593,7 @@ if st.button("Explain it"):
 import os, time
 from openai import OpenAI
 
-RULES = open("app.py").read().split('RULES = """')[1].split('"""')[0]
+RULES = open("app.py", encoding="utf-8").read().split('RULES = """')[1].split('"""')[0]
 client = OpenAI(api_key=os.environ["API_KEY"],
                 base_url=os.environ.get("BASE_URL",
                 "https://generativelanguage.googleapis.com/v1beta/openai/"))
@@ -6546,7 +6627,7 @@ Object.assign(META,{
  z_sql1:{out:'city   amount\nPatna  1200\nPatna  700'}, z_sql2:{out:'city   orders  sales\nPatna  2       1900'},
  z_sql3:{out:'name   amount\nAsha   500\nRavi   1200\nAsha   300\nMeena  700'},
  z_app:{needs:'Create <code>.streamlit/secrets.toml</code>, then run <code>streamlit run app.py</code>. Your browser opens by itself.'},
- z_check:{needs:'Set <code>API_KEY</code> in the terminal, as in step 2. The answers come from a model, so the wording changes from run to run.'},
+ z_check:{needs:'Set <code>API_KEY</code> in the terminal, as in step 2, then run <code>python check.py</code>. The answers come from a model, so the wording changes from run to run.'},
 });
 Object.assign(MINI,{
  hello:{title:'Build a sentence',task:'<p>Change the last line so it prints <code>Ravi lives in Patna</code>, using the two names and an f-string.</p>',
@@ -6589,7 +6670,7 @@ Object.assign(EXTRA,{
 });
 const WEEKS=[
  ['Learn basic Python',['py-basics'],'You solved the three exercises without opening the solution'],
- ['Errors, files and JSON',['py-files'],'Python runs on your computer, and you solved 10 easy problems'],
+ ['Errors, files and JSON',['py-files','py-ten'],'Python runs on your computer, and you solved the ten small problems'],
  ['Git and GitHub',['git-basics'],'One small program is on your GitHub page'],
  ['Your first AI app',['first-app'],'A live link that opens on a friend\'s phone'],
  ['Test the app properly',['ai-engineer','tokens','prompting'],'A README with your score out of 20 test notices'],
@@ -6614,6 +6695,352 @@ W('resumecheck','Check your resume before you send it', el=>{
   el.innerHTML=`<p class="hint" id="rc-n" role="status"></p>${items.map((t,i)=>tickBox('r'+i,t)).join('')}`;
   tickWire(el,()=>{ const n=items.filter((w,i)=>TICKS['r'+i]).length; $('#rc-n',el).textContent=n===items.length?'All 10 done. Send it.':`${n} of ${items.length} done.`; });
 });
+/* ---- ten small problems: practice for week 2, in the style of an easy coding round ---- */
+const TEN=[
+ ['ten-even','Count the even numbers','<p>Return how many numbers in the list are even. <code>n % 2</code> gives the remainder after dividing by 2, so it is 0 for an even number.</p>',
+R`def count_even(numbers):
+    # TODO
+    return 0
+
+print(count_even([4, 7, 10, 3, 8]))    # should print 3`,
+R`def count_even(numbers):
+    count = 0
+    for n in numbers:
+        if n % 2 == 0:
+            count = count + 1
+    return count
+
+print(count_even([4, 7, 10, 3, 8]))`,
+R`r = count_even([4, 7, 10, 3, 8])
+assert r == 3, f"for [4, 7, 10, 3, 8] expected 3, got {r}"
+assert count_even([1, 3]) == 0, "a list with no even numbers should give 0"
+assert count_even([0]) == 1, "0 is even"`,
+ ['Start a counter at 0 before the loop.','Inside the loop: <code>if n % 2 == 0:</code>, then add 1 to the counter.']],
+ ['ten-max','Find the largest, without max()','<p>Return the largest number. Don\'t use <code>max</code>: the point is to show you can do it yourself.</p>',
+R`def largest(numbers):
+    # TODO
+    return None
+
+print(largest([12, 45, 7]))    # should print 45`,
+R`def largest(numbers):
+    best = numbers[0]
+    for n in numbers:
+        if n > best:
+            best = n
+    return best
+
+print(largest([12, 45, 7]))`,
+R`r = largest([12, 45, 7])
+assert r == 45, f"for [12, 45, 7] expected 45, got {r}"
+assert largest([-5, -2, -9]) == -2, "try negative numbers. Did you start from 0? Start from the first item"
+assert largest([3]) == 3, "a list with one number should give that number"`,
+ ['Keep the best number seen so far. Begin with <code>numbers[0]</code>, not 0.','When <code>n > best</code>, replace <code>best</code>.']],
+ ['ten-vowel','Count the vowels','<p>Return how many letters are a, e, i, o or u. Capital letters count too.</p>',
+R`def vowels(text):
+    # TODO
+    return 0
+
+print(vowels("Education"))    # should print 5`,
+R`def vowels(text):
+    count = 0
+    for letter in text.lower():
+        if letter in "aeiou":
+            count = count + 1
+    return count
+
+print(vowels("Education"))`,
+R`r = vowels("Education")
+assert r == 5, f"for Education expected 5, got {r}. Is the capital E counted?"
+assert vowels("rhythm") == 0, "rhythm has no vowels"
+assert vowels("") == 0, "empty text should give 0"`,
+ ['You can loop over text, one letter at a time.','<code>text.lower()</code> makes everything small. Then ask <code>if letter in "aeiou":</code>.']],
+ ['ten-rev','Reverse a word','<p>Return the text backwards. Build it with a loop. An interviewer may ask for this even if you know the short way.</p>',
+R`def backwards(text):
+    result = ""
+    # TODO
+    return result
+
+print(backwards("Ranchi"))    # should print ihcnaR`,
+R`def backwards(text):
+    result = ""
+    for letter in text:
+        result = letter + result
+    return result
+
+print(backwards("Ranchi"))    # the short way is text[::-1]`,
+R`r = backwards("Ranchi")
+assert r == "ihcnaR", f"for Ranchi expected ihcnaR, got {r}"
+assert backwards("") == "", "empty text should stay empty"`,
+ ['Go through the letters in order. Where must each new letter go?','Put it in front: <code>result = letter + result</code>.']],
+ ['ten-pal','Same both ways','<p>A palindrome reads the same in both directions, like "level". Return <code>True</code> or <code>False</code>. Ignore capitals and spaces.</p>',
+R`def is_palindrome(text):
+    # TODO
+    return False
+
+print(is_palindrome("Never odd or even"))    # should print True`,
+R`def is_palindrome(text):
+    clean = text.lower().replace(" ", "")
+    return clean == clean[::-1]
+
+print(is_palindrome("Never odd or even"))`,
+R`assert is_palindrome("level") is True, "level is a palindrome. Return True, not text"
+assert is_palindrome("Never odd or even") is True, "remove the spaces and capitals first"
+assert is_palindrome("python") is False, "python is not a palindrome"`,
+ ['First clean the text: <code>text.lower().replace(" ", "")</code>.','<code>clean[::-1]</code> is the text backwards. Compare the two with <code>==</code>.']],
+ ['ten-votes','Count the votes','<p>Return a dictionary with the number of votes for each name. Counting with a dictionary comes up again and again.</p>',
+R`def count_votes(votes):
+    counts = {}
+    # TODO
+    return counts
+
+print(count_votes(["Asha", "Ravi", "Asha"]))    # should print {'Asha': 2, 'Ravi': 1}`,
+R`def count_votes(votes):
+    counts = {}
+    for name in votes:
+        counts[name] = counts.get(name, 0) + 1
+    return counts
+
+print(count_votes(["Asha", "Ravi", "Asha"]))`,
+R`r = count_votes(["Asha", "Ravi", "Asha"])
+assert r == {"Asha": 2, "Ravi": 1}, f"expected Asha 2 and Ravi 1, got {r}"
+assert count_votes([]) == {}, "no votes should give an empty dictionary"`,
+ ['The first time you see a name, it is not in the dictionary yet.','<code>counts.get(name, 0)</code> gives 0 for a new name. Add 1 and store it back.']],
+ ['ten-dup','Remove repeats, keep the order','<p>Return the list with each item once, in the order it first appeared.</p>',
+R`def unique(items):
+    result = []
+    # TODO
+    return result
+
+print(unique(["Pune", "Delhi", "Pune", "Agra"]))    # Pune, Delhi, Agra`,
+R`def unique(items):
+    result = []
+    for item in items:
+        if item not in result:
+            result.append(item)
+    return result
+
+print(unique(["Pune", "Delhi", "Pune", "Agra"]))`,
+R`r = unique(["Pune", "Delhi", "Pune", "Agra"])
+assert r == ["Pune", "Delhi", "Agra"], f"expected Pune, Delhi, Agra in that order. Got {r}"
+assert unique([]) == [], "an empty list should stay empty"`,
+ ['Before adding an item, ask whether it is already in <code>result</code>.','<code>if item not in result:</code>']],
+ ['ten-fizz','FizzBuzz','<p>For the numbers 1 to n, make a list of text. Use "Fizz" for multiples of 3, "Buzz" for multiples of 5, "FizzBuzz" for multiples of both, and the number itself for the rest.</p>',
+R`def fizzbuzz(n):
+    result = []
+    for i in range(1, n + 1):    # 1, 2, 3 ... n
+        # TODO
+        result.append(str(i))
+    return result
+
+print(fizzbuzz(15))`,
+R`def fizzbuzz(n):
+    result = []
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            result.append("FizzBuzz")
+        elif i % 3 == 0:
+            result.append("Fizz")
+        elif i % 5 == 0:
+            result.append("Buzz")
+        else:
+            result.append(str(i))
+    return result
+
+print(fizzbuzz(15))`,
+R`r = fizzbuzz(15)
+assert len(r) == 15, f"expected 15 items, got {len(r)}. Does each number add exactly one?"
+assert r[2] == "Fizz", f"3 should be Fizz, got {r[2]}"
+assert r[4] == "Buzz", f"5 should be Buzz, got {r[4]}"
+assert r[14] == "FizzBuzz", f"15 should be FizzBuzz, got {r[14]}. Which question do you ask first?"
+assert r[0] == "1", "1 should stay as the text 1"`,
+ ['Use <code>if</code>, <code>elif</code>, <code>elif</code>, <code>else</code>. Only the first true one runs.','Test for "both" first: <code>if i % 15 == 0:</code>.']],
+ ['ten-second','The second largest','<p>Return the second largest <strong>different</strong> number. For <code>[50, 50, 40]</code> the answer is 40. If there isn\'t one, return <code>None</code>.</p>',
+R`def second_largest(numbers):
+    # TODO
+    return 0
+
+print(second_largest([10, 50, 40, 50]))    # should print 40`,
+R`def second_largest(numbers):
+    different = sorted(set(numbers), reverse=True)
+    if len(different) < 2:
+        return None
+    return different[1]
+
+print(second_largest([10, 50, 40, 50]))`,
+R`r = second_largest([10, 50, 40, 50])
+assert r == 40, f"for [10, 50, 40, 50] expected 40, got {r}. Repeats should count once"
+assert second_largest([7]) is None, "one number has no second largest, so return None"
+assert second_largest([5, 5]) is None, "[5, 5] has only one different number, so return None"`,
+ ['<code>set(numbers)</code> removes repeats. <code>sorted(..., reverse=True)</code> puts the biggest first.','Check the length before you ask for item <code>[1]</code>.']],
+ ['ten-group','Group students by city','<p>Return a dictionary: each city, with the list of names from it. This is GROUP BY, written by hand.</p>',
+R`students = [
+    {"name": "Asha", "city": "Ranchi"},
+    {"name": "Ravi", "city": "Patna"},
+    {"name": "Meena", "city": "Ranchi"},
+]
+
+def by_city(people):
+    groups = {}
+    # TODO
+    return groups
+
+print(by_city(students))`,
+R`students = [
+    {"name": "Asha", "city": "Ranchi"},
+    {"name": "Ravi", "city": "Patna"},
+    {"name": "Meena", "city": "Ranchi"},
+]
+
+def by_city(people):
+    groups = {}
+    for person in people:
+        city = person["city"]
+        if city not in groups:
+            groups[city] = []
+        groups[city].append(person["name"])
+    return groups
+
+print(by_city(students))`,
+R`r = by_city([{"name": "Asha", "city": "Ranchi"}, {"name": "Ravi", "city": "Patna"}, {"name": "Meena", "city": "Ranchi"}])
+assert r == {"Ranchi": ["Asha", "Meena"], "Patna": ["Ravi"]}, f"expected two names for Ranchi and one for Patna, got {r}"
+assert by_city([]) == {}, "no people should give an empty dictionary"`,
+ ['A new city needs an empty list before you can add to it.','<code>if city not in groups:</code> then <code>groups[city] = []</code>. After that, always append the name.']],
+];
+TEN.forEach(([k,title,task,starter,solution,check,hints])=>{ MINI[k]={title,task,starter,solution,check,hints}; });
+Object.assign(MINI,{
+ msgs:{title:'Build the messages yourself',task:'<p>Finish <code>build</code> so it returns the list that <code>hello.py</code> sends: first the rules, then the notice. Remove spaces and empty lines around the notice with <code>.strip()</code>.</p>',
+  starter:R`RULES = "Explain the notice in simple English."
+
+def build(notice):
+    # TODO: return a list with two dictionaries, each with "role" and "content"
+    return []
+
+print(build("  Library closed on Friday.  "))`,
+  solution:R`RULES = "Explain the notice in simple English."
+
+def build(notice):
+    return [
+        {"role": "system", "content": RULES},
+        {"role": "user", "content": notice.strip()},
+    ]
+
+print(build("  Library closed on Friday.  "))`,
+  check:R`m = build("  Library closed on Friday.  ")
+assert isinstance(m, list) and len(m) == 2, "return a list with exactly two messages"
+assert [x.get("role") for x in m] == ["system", "user"], "the first role is system, the second is user"
+assert m[0].get("content") == RULES, "the system message should hold RULES"
+assert m[1].get("content") == "Library closed on Friday.", f"the user message should be the notice without spaces around it. Got {m[1].get('content')!r}"`,
+  hints:['A list uses <code>[ ]</code>. Each message inside it uses <code>{ }</code>.','The first one is <code>{"role": "system", "content": RULES}</code>.']},
+ score:{title:'Write the scoring part',task:'<p>No model needed here. Each result is a pair: the answer the app gave, and the words it had to contain. Return how many answers contain <strong>all</strong> their words. Ignore capitals.</p>',
+  starter:R`results = [
+    ("Last date: 14 March", ["14 march"]),
+    ("Last date: Not mentioned", ["not mentioned", "library"]),
+    ("Apply by 30 November with a certificate", ["30 November", "certificate"]),
+]
+
+def score(rows):
+    passed = 0
+    for answer, words in rows:
+        # TODO: add 1 only if every word is in the answer
+        passed = passed + 1
+    return passed
+
+print(score(results), "of", len(results))`,
+  solution:R`results = [
+    ("Last date: 14 March", ["14 march"]),
+    ("Last date: Not mentioned", ["not mentioned", "library"]),
+    ("Apply by 30 November with a certificate", ["30 November", "certificate"]),
+]
+
+def score(rows):
+    passed = 0
+    for answer, words in rows:
+        missing = []
+        for w in words:
+            if w.lower() not in answer.lower():
+                missing.append(w)
+        if len(missing) == 0:
+            passed = passed + 1
+    return passed
+
+print(score(results), "of", len(results))`,
+  check:R`r = score([("Last date: 14 March", ["14 march"]), ("Last date: Not mentioned", ["not mentioned", "library"]), ("Apply by 30 November with a certificate", ["30 November", "certificate"])])
+assert r != 3, "the second answer never says library, so it should not pass"
+assert r == 2, f"expected 2, got {r}. Did you ignore capitals on both sides?"
+assert score([]) == 0, "no results should give 0"`,
+  hints:['Loop over the words and collect the ones that are missing.','Compare <code>w.lower()</code> with <code>answer.lower()</code>. Count the answer only when nothing is missing.']},
+});
+/* ---- a pretend terminal for the Git lesson ---- */
+W('gitpractice','Practise Git here first. Nothing can break', el=>{
+  const KEY='.streamlit/secrets.toml', GOALS=['Start Git in this folder','Look at what Git can see','Hide the file with your key','Choose the files to save','Save them with a note','Connect the folder to GitHub, and send it'];
+  let s;
+  el.innerHTML=`<p class="hint">Your folder has three files: <code>app.py</code>, <code>requirements.txt</code> and <code>${KEY}</code>, which holds your API key. Get the project to GitHub without the key. Use the commands from this lesson.</p>
+   <ol class="gt-goals"></ol><pre class="out gt-out" role="log" aria-label="Terminal output" tabindex="0"></pre>
+   <form class="gt-in"><label for="gt-c">Command</label><input id="gt-c" class="mono" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="git init"><button class="btn sm pri">Run</button></form>
+   <div class="row"><button class="btn sm" data-g="ign">Create .gitignore</button><button class="btn sm" data-g="hint">What next?</button><button class="btn sm" data-g="again">Start again</button></div><p class="gt-say" role="status"></p>`;
+  const out=$('.gt-out',el), say=t=>{ $('.gt-say',el).innerHTML=t; }, print=t=>{ out.textContent+=(out.textContent?'\n':'')+t; out.scrollTop=out.scrollHeight; };
+  const files=()=>['app.py','requirements.txt',KEY,...(s.ign?['.gitignore']:[])], open=()=>files().filter(f=>!(s.ign&&f===KEY&&!s.staged.has(f)&&!s.saved.has(f))), fresh=()=>open().filter(f=>!s.staged.has(f)&&!s.saved.has(f));
+  const draw=()=>{ const d=[s.init,s.looked,s.ign&&!s.staged.has(KEY)&&!s.saved.has(KEY),(s.staged.size||s.commits)&&!s.staged.has(KEY)&&!s.saved.has(KEY),s.commits>0&&!s.saved.has(KEY),s.pushed&&!s.leak]; $('.gt-goals',el).innerHTML=GOALS.map((g,i)=>`<li class="${d[i]?'ok':''}"><span class="wmk ${d[i]?'ok':''}" aria-hidden="true"></span><span>${g}${d[i]?'<span class="vh"> (done)</span>':''}</span></li>`).join(''); $('[data-g=ign]',el).disabled=s.ign; };
+  const reset=()=>{ s={init:0,looked:0,ign:false,staged:new Set(),saved:new Set(),commits:0,remote:'',pushed:0,leak:0}; out.textContent=''; say(''); draw(); };
+  const hint=()=>!s.init?'Type <code>git init</code>.':s.saved.has(KEY)?'Your key is inside a saved version. Press "Start again", and make the .gitignore first this time.':s.staged.has(KEY)?`The key is chosen. Take it out with <code>git rm --cached ${KEY}</code>${s.ign?'':', then create the .gitignore'}.`:!s.looked?'Type <code>git status</code> and read the list. Is anything there that must stay private?':!s.ign?'The list has <code>.streamlit/</code>, where your key is. Press "Create .gitignore".':!s.commits?(s.staged.size?(fresh().length?'Type <code>git add .</code> again: there is a new file.':'Type <code>git commit -m "First working version"</code>.'):'Type <code>git add .</code>, with the dot. It means "everything here".'):!s.remote?'Type <code>git remote add origin https://github.com/YOUR-NAME/notice-explainer.git</code>.':!s.pushed?'Type <code>git push -u origin main</code>.':'You are finished. Now do it for real.';
+  const status=()=>{ const st=[...s.staged].sort(), un=fresh().map(f=>f===KEY?'.streamlit/':f).sort(); s.looked=1;
+    return `On branch main\n${s.commits?'':'\nNo commits yet\n'}${st.length?'\nChanges to be committed:\n'+st.map(f=>'        new file:   '+f).join('\n')+'\n':''}${un.length?'\nUntracked files:\n'+un.map(f=>'        '+f).join('\n')+'\n':''}${!st.length&&!un.length?'nothing to commit, working tree clean':''}`.trimEnd(); };
+  const run=c=>{
+    if(!/^git(\s|$)/.test(c)) return `command not found: ${c.split(' ')[0]}\n(this practice terminal only knows git commands)`;
+    const a=c.replace(/\s+/g,' ').split(' ').slice(1), v=a[0]||'';
+    if(v==='init'){ const r=s.init?'Reinitialized existing Git repository':'Initialized empty Git repository'; s.init=1; return r; }
+    if(!s.init) return 'fatal: not a git repository (or any of the parent directories): .git';
+    if(v==='status') return status();
+    if(v==='add'){ if(!a[1]) return 'Nothing specified, nothing added.';
+      const all=['.','-A','--all'].includes(a[1]), pick=all?fresh():a.slice(1).map(f=>f.replace(/^\.\//,'')).map(f=>/^\.streamlit\/?$/.test(f)?KEY:f);
+      const bad=pick.find(f=>!files().includes(f)); if(bad) return `fatal: pathspec '${bad}' did not match any files`;
+      if(!all&&s.ign&&pick.includes(KEY)&&!s.staged.has(KEY)) return `The following paths are ignored by one of your .gitignore files:\n.streamlit/secrets.toml`;
+      pick.filter(f=>!s.saved.has(f)).forEach(f=>s.staged.add(f)); if(s.staged.has(KEY)) say('Careful: that also chose the file with your key. Look with <code>git status</code>.'); return ''; }
+    if((v==='rm'&&a[1]==='--cached'&&a[2]===KEY)||(v==='restore'&&a[1]==='--staged'&&a[2]===KEY)){ if(!s.staged.has(KEY)) return `fatal: pathspec '${KEY}' did not match any files`; s.staged.delete(KEY); return v==='rm'?`rm '${KEY}'`:''; }
+    if(v==='commit'){ const m=c.match(/-a?m\s*(["'])(.+?)\1/); if(!m) return /-a?m/.test(c)?'Put the note in quotes, like this: git commit -m "First working version"':'This opens an editor in a real terminal. Add a note instead: git commit -m "First working version"';
+      if(!s.staged.size) return fresh().length?status()+'\n\nnothing added to commit but untracked files present (use "git add" to track)':'On branch main\nnothing to commit, working tree clean';
+      const n=s.staged.size, l=[...s.staged].sort(), first=!s.commits; s.staged.forEach(f=>s.saved.add(f)); s.staged.clear(); s.commits++;
+      if(s.saved.has(KEY)) say('Your key is now inside a saved version. If you push this, anyone can read it.'); return `[main ${first?'(root-commit) ':''}4f2a91c] ${m[2]}\n ${n} file${n===1?'':'s'} changed\n`+l.map(f=>' create mode 100644 '+f).join('\n'); }
+    if(v==='remote'){ if(a[1]==='-v') return s.remote?`origin  ${s.remote} (fetch)\norigin  ${s.remote} (push)`:''; if(a[1]!=='add'||a[2]!=='origin'||!a[3]) return 'usage: git remote add origin <address>'; if(s.remote) return 'error: remote origin already exists.'; s.remote=a[3]; return ''; }
+    if(v==='push'){ if(!s.commits) return "error: src refspec main does not match any\nerror: failed to push some refs"; if(!s.remote) return "fatal: 'origin' does not appear to be a git repository\nfatal: Could not read from remote repository.";
+      if(!s.pushed&&!(a.includes('origin')&&a.includes('main'))) return 'fatal: The current branch main has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin main';
+      s.pushed=1; if(s.saved.has(KEY)){ s.leak=1; say('<strong>Your key is public now.</strong> In real life: cancel the key on the provider\'s site at once, then make a new one. Here, press "Start again".'); }
+      else say('<strong>Done. Your code is online and your key is not.</strong> Now do the same with a real project.');
+      return `To ${s.remote}\n * [new branch]      main -> main`; }
+    if(v==='log') return s.commits?'commit 4f2a91c (HEAD -> main)':"fatal: your current branch 'main' does not have any commits yet";
+    return `git: '${v}' is not used in this practice. Try init, status, add, commit, remote or push.`; };
+  $('form',el).onsubmit=e=>{ e.preventDefault(); const i=$('#gt-c',el), c=i.value.trim(); if(!c) return; say(''); const r=run(c); print('$ '+c+(r?'\n'+r:'')); i.value=''; i.placeholder=''; draw(); };
+  $('[data-g=ign]',el).onclick=()=>{ s.ign=true; print('(new file: .gitignore, with the line .streamlit/secrets.toml)'); say(s.staged.has(KEY)||s.saved.has(KEY)?'.gitignore only works for files Git is not already following. Press "What next?".':'Now run <code>git status</code> again. The key file is gone from the list.'); draw(); };
+  $('[data-g=hint]',el).onclick=()=>say(hint()); $('[data-g=again]',el).onclick=reset; reset();
+});
+/* ---- real or fake ---- */
+const OFFERS=[
+ ['"Congratulations! Your resume is selected for a data entry job, Rs 38,000 a month. Pay Rs 1,499 for your ID card. It is returned with your first salary."',1,'A fee before joining is the clearest sign. "Returned later" is there to make you relax. High pay for simple typing is another sign.'],
+ ['"Hi Asha, thanks for applying on our careers page. Could you do a 30-minute video call on Tuesday or Wednesday? We will talk about your notice project." It comes from an address at the company\'s own domain.',0,'You applied, they mention your work, nobody asks for money, and the address matches the company. Still check that the domain is really theirs.'],
+ ['"HR manager here. Your interview is on Telegram chat only. Send your Aadhaar, PAN and bank details to get the offer letter today."',1,'No real conversation, a rush, and your documents before any offer. Real companies ask for documents later, through a proper process.'],
+ ['A small startup asks you to build a small feature at home in three hours. They will talk about your code afterwards. There is no fee, and they ask for no documents.',0,'A short task is a normal way to test freshers. If it grows to several days, or looks like their real product work, ask about pay first.'],
+ ['"Work from home: like YouTube videos and earn Rs 3,000 a day. First three tasks paid at once. Then pay Rs 5,000 to open premium tasks."',1,'The small first payment is bait. After you pay, each "unlock" costs more, and the money does not come back.'],
+ ['After two interviews you get an offer. It has a one-year service bond: you pay Rs 50,000 if you leave early. Nothing to pay now.',0,'This is probably a real job, but read it slowly. Ask for the bond terms in writing, and decide whether you can accept them. A bond is not the same as a joining fee.'],
+];
+W('offers','Real or fake? Six messages', el=>{
+  let n=0, ok=0; el.innerHTML='<p class="hint" role="status"></p>'; const p=$('.hint',el); const upd=()=>p.textContent=n<OFFERS.length?`${n} of ${OFFERS.length} answered. For each one: carry on, or stop?`:`You judged ${ok} of ${OFFERS.length} correctly.${ok<OFFERS.length?' Read the ones you missed again. Being too careful costs you a few minutes. Being too trusting costs money.':' Teach this to a friend who is also looking.'}`;
+  OFFERS.forEach(([t,a,why],i)=>el.append(questionBox('offers',i,{q:t,o:['Carry on, and stay careful','Stop. This is probably a scam'],a,why},'',null,r=>{ n++; if(r) ok++; upd(); }))); upd();
+});
+/* ---- five-minute project talk ---- */
+W('talktimer','Practise your project talk, with a clock', el=>{
+  const P=[['The problem','Who had it, and what went wrong for them?'],['What it does','Open the live link and show one example.'],['How it works','Follow one input from the box to the answer.'],['What went wrong','One real problem, and how you fixed it.'],['What is next','One thing you would improve, and why.']];
+  let i=-1, t0=0, tm=0, took=[]; const f=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+  el.innerHTML='<div class="tt" aria-live="polite"></div><p class="tt-c" aria-hidden="true"></p><div class="row"><button class="btn sm pri" data-t="go"></button><button class="btn sm" data-t="stop" hidden>Stop</button></div>';
+  const box=$('.tt',el), clock=$('.tt-c',el), go=$('[data-t=go]',el), stop=$('[data-t=stop]',el);
+  const tick=()=>{ if(!el.isConnected){ clearInterval(tm); return; } const x=(Date.now()-t0)/1000; clock.textContent=f(x)+(x>75?'  Wrap up this part':''); };
+  const draw=()=>{ clearInterval(tm); stop.hidden=i<0||i>=P.length; clock.textContent='';
+    if(i<0){ box.innerHTML='<p>Five parts, about a minute each. Speak out loud, as if someone is sitting in front of you. Press the button when you finish a part.</p>'; go.textContent='Start talking'; }
+    else if(i<P.length){ box.innerHTML=`<p class="tt-n">Part ${i+1} of ${P.length}</p><p class="tt-h">${P[i][0]}</p><p>${P[i][1]}</p>`; go.textContent=i<P.length-1?'Next part':'Finish'; t0=Date.now(); tick(); tm=setInterval(tick,500); }
+    else { const sum=took.reduce((a,b)=>a+b,0), sh=took.map((x,j)=>x<20?P[j][0].toLowerCase():'').filter(Boolean); box.innerHTML=`<p class="tt-h">${f(sum)} in total</p><ul>${P.map((p,j)=>`<li>${p[0]}: ${f(took[j])}</li>`).join('')}</ul><p>${sh.length?`Very short: ${sh.join(', ')}. Add one real example there and try again.`:sum>420?'A little long. Most people lose interest after five or six minutes. Cut one detail from each part.':'Good length. Do it again tomorrow without looking at the screen.'}</p>`; go.textContent='Try again'; } };
+  go.onclick=()=>{ if(i>=P.length){ i=-1; took=[]; } else { if(i>=0) took.push((Date.now()-t0)/1000); i++; } draw(); };
+  stop.onclick=()=>{ i=-1; took=[]; draw(); go.focus(); }; draw();
+});
+
 /* First-job questions: [group, question, answer html, lesson id] */
 const WARM=[
  ['About you and your project','Tell me about yourself.','<p>Keep it under a minute: who you are, what you have been learning, what you built, and why this job.</p><p>"I finished my B.Tech in 2026. For the last four months I have been learning Python and building small AI apps. My main one explains official notices in simple English, and it is live. I\'d like to do this kind of work every day, which is why I applied here."</p><p>Leave out your family, school marks and hobbies unless they ask.</p>','fresher-rounds'],

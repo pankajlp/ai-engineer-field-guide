@@ -437,6 +437,10 @@ textarea.inp{font:15px/1.55 var(--f-mono);resize:vertical}
 .gt-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.gt-in label{font-weight:600}.gt-in input{flex:1 1 220px;min-width:0;font-size:16px;padding:8px 10px;border:1.5px solid var(--line-2);border-radius:3px;background:var(--surface);color:var(--ink)}
 .gt-say{min-height:1.5em;margin:10px 0 0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tt-n{margin:0;color:var(--ink-2)}.tt-h{font-size:24px;font-weight:700;margin:0}.tt-c{font-size:30px;font-variant-numeric:tabular-nums;margin:6px 0 12px;min-height:1.3em}
+.rd-h{font-size:21px;font-weight:700;margin:0 0 8px}.prose .rd-s{margin:14px 0 6px}.sj-s{font:inherit;font-size:16px;padding:7px 10px;margin-left:6px;border:1.5px solid var(--line-2);border-radius:3px;background:var(--surface);color:var(--ink);max-width:100%}.rd-c{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-bottom:14px}.rd-c i{height:18px;border:1.5px solid var(--ink-2);border-radius:2px}.rd-c i.on{background:var(--part);border-color:var(--ink)}
+.rd-f{border-left:8px solid var(--line-2);padding:2px 0 2px 14px;margin:0 0 14px}.rd-f p{margin:0}.rd mark{background:var(--part);color:var(--on-part);padding:0 3px;border-radius:2px}
+.rd .outbox,.sj .outbox{white-space:pre-wrap;overflow-wrap:anywhere}.sj-p{margin:14px 0}.sj-t{margin:0 0 5px;font-weight:600}
+.sj-m{display:block;margin:14px 0}.sj-m textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;font:16px/1.5 var(--f-mono);border:1.5px solid var(--line-2);border-radius:3px;background:var(--surface);color:var(--ink)}
 .wmk{width:16px;height:16px;border:2px solid var(--ink-2);border-radius:2px;align-self:center}
 .wmk.ok{background:var(--part);border-color:var(--ink)}
 .wmf{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;justify-content:space-between}
@@ -5180,7 +5184,8 @@ hints:[R`Go through <code>reversed(history)</code>, adding sizes, and stop at th
    R`<strong>Examples that all look alike.</strong> The model copies whatever they have in common, including things you didn't mean.`,
    R`<strong>Changing three things at once.</strong> Then you don't know which one helped.`],
   recap:[R`Say who it's for, what good looks like, and what to do when unsure.`,
-   R`Keep prompts in version control and test every change.`],
+   R`Keep prompts in version control and test every change.`,
+   R`Now practise it in the <a href="#prompt-workshop">prompt workshop</a>.`],
   ex:{title:R`Build a prompt from parts`,task:R`<p>Write a function that assembles a prompt with examples and a clearly marked input. The input comes from a stranger, so escape <code>&lt;</code> and <code>&gt;</code> in it. Otherwise it could close your tag early.</p>`,
 starter:R`def build_prompt(task, examples, text):
     # TODO: task, then <example> blocks, then the text in <input> tags
@@ -6026,9 +6031,9 @@ GLOSSARY.push(
  ["Workflow", "Model calls arranged in steps that you decided in advance.", "agents-intro"],
 );
 PATHS.push(
- {id:'dev',name:'I write software',who:'You know Python and APIs, and want to ship LLM features.',ids:['ai-engineer','tokens','llm-apis','prompting','reasoning-models','structured-output','tool-calling','embeddings','rag-intro','chunking','retrieval-quality','agents-intro','agent-scratch','mcp-intro','evals','safety','serving','cloud-delivery']},
+ {id:'dev',name:'I write software',who:'You know Python and APIs, and want to ship LLM features.',ids:['ai-engineer','tokens','llm-apis','prompting','prompt-workshop','reasoning-models','structured-output','tool-calling','embeddings','rag-intro','chunking','retrieval-quality','agents-intro','agent-scratch','mcp-intro','evals','safety','serving','cloud-delivery']},
  {id:'data',name:'I work with data or ML',who:'You know models and statistics, less about building apps.',ids:['ai-engineer','async-python','transformers','generation','llm-apis','structured-output','rag-intro','retrieval-quality','evals','ft-when','lora','tool-calling','agent-scratch','observability','serving','prod-challenges']},
- {id:'new',name:'I am new to this',who:'You know a little Python and want the ideas explained first.',ids:['ai-engineer','python-ai','math-intuition','ml-basics','neural-nets','tokens','embeddings','transformers','generation','llm-apis','prompting','structured-output','tool-calling','rag-intro','agents-intro','evals','projects']},
+ {id:'new',name:'I am new to this',who:'You know a little Python and want the ideas explained first.',ids:['ai-engineer','python-ai','math-intuition','ml-basics','neural-nets','tokens','embeddings','transformers','generation','llm-apis','prompting','prompt-workshop','structured-output','tool-calling','rag-intro','agents-intro','evals','projects']},
  {id:'agents',name:'I want to build agents',who:'You have called an LLM before and want to go straight there.',ids:['llm-apis','reasoning-models','tool-calling','agents-intro','agent-scratch','agent-patterns','agent-memory','lc-basics','lc-tools','langgraph','mcp-intro','mcp-protocol','mcp-build','evals','safety','observability']},
 );
 COURSE.forEach(t=>t.lessons.forEach(l=>{ if((EXTRA[l.id]||{}).ex) l.mins+=8; }));   // time for the exercise
@@ -6673,7 +6678,7 @@ const WEEKS=[
  ['Errors, files and JSON',['py-files','py-ten'],'Python runs on your computer, and you solved the ten small problems'],
  ['Git and GitHub',['git-basics'],'One small program is on your GitHub page'],
  ['Your first AI app',['first-app'],'A live link that opens on a friend\'s phone'],
- ['Test the app properly',['ai-engineer','tokens','prompting'],'A README with your score out of 20 test notices'],
+ ['Test the app properly',['ai-engineer','tokens','prompting','prompt-workshop'],'A README with your score out of 20 test notices'],
  ['SQL, and 30 minutes of aptitude practice a day',['sql-basics'],'You can write a JOIN with GROUP BY without looking'],
  ['Clean data out of a model',['python-ai','structured-output'],'Your app gives the last date as proper data, not only as text'],
  ['Search your own documents',['embeddings','rag-intro','chunking'],'You can explain RAG to a friend in one minute'],
@@ -7041,6 +7046,234 @@ W('talktimer','Practise your project talk, with a clock', el=>{
   stop.onclick=()=>{ i=-1; took=[]; draw(); go.focus(); }; draw();
 });
 
+/* ---- prompt workshop. Every model answer below is real: qwen3:14b on a Mac, temperature 0, thinking off, 30 December 2026 ---- */
+addLessons('t-api','prompting',[
+ {id:'prompt-workshop', title:'Write better prompts: a workshop', mins:50, tags:['prompting','prompt engineering','prompts','chatgpt','claude','practice','beginner'],
+  summary:'Nobody writes a good prompt on the first try. You learn to read a wrong answer, find what you forgot to say, change one thing and test again. This lesson is practice in doing that.',
+  goals:['Work out from a wrong answer what the prompt left out','Improve a prompt one change at a time, with a score','Write prompts for six common jobs','Get more useful help from ChatGPT or Claude every day'],
+  body:`<h2>The loop</h2>
+  <ol><li><strong>Run it</strong> on several real examples, not one.</li>
+  <li><strong>Read what went wrong.</strong> Ask: what did I know that I never wrote down?</li>
+  <li><strong>Change one thing.</strong> Then you know what helped.</li>
+  <li><strong>Run everything again.</strong> A fix for one case can break another.</li></ol>
+  <p>There are no magic words in this list. Most bad answers come from missing information, and only you have it.</p>
+  <h2>Watch one prompt improve</h2>
+  <p>The job: read a college notice and give the last date a student can act without paying extra. There are 20 notices with known answers. An answer counts only if it is exactly right, because a program will read it.</p>
+  <div data-widget="rounds"></div>
+  <p>Round 4 added four words: <strong>"without a late fee"</strong>. We also tried two worked examples instead of those words, and that got 19. Examples are useful, but here the missing piece was a rule nobody had said out loud.</p>
+  <div class="call key"><b>Why the 10 extra notices?</b><div><p>If you keep changing a prompt until your 20 cases pass, it may fit only those 20. Keep some cases aside and look at them last. If the score there is much lower, you have been fixing the test, not the prompt.</p></div></div>
+  <h2>Six jobs, six weak prompts</h2>
+  <p>Each job goes wrong in its own way. Read the weak prompt and the answer it got. Write your own better version before you open ours. Two of our first fixes failed too, and we left them in.</p>
+  <div data-widget="sixjobs"></div>
+  <h2>What each job needs you to say</h2>
+  <table><thead><tr><th>Job</th><th>What people forget</th></tr></thead><tbody>
+  <tr><td>Summarise</td><td>Who will read it, and what they will do next</td></tr>
+  <tr><td>Pull out facts</td><td>The exact fields, and what to write when one is missing</td></tr>
+  <tr><td>Sort into groups</td><td>What each group means, and which one wins when two fit</td></tr>
+  <tr><td>Write for someone</td><td>The true facts it may use, the length, and the one thing you want</td></tr>
+  <tr><td>Change code</td><td>The exact problem, and what must stay the same</td></tr>
+  <tr><td>Act as an agent</td><td>What it must not do, when to ask you, and when it is finished</td></tr></tbody></table>
+  <div class="call warn"><b>A prompt is a request, not a lock</b><div><p>In the agent example, one version simply ignored a rule. If deleting a file would hurt, don't give the agent a delete tool, or make your code ask you first. <a href="#safety">Guardrails and prompt injection</a> covers this.</p></div></div>
+  <h2>Spot the problem</h2>
+  <div data-widget="promptdrill"></div>
+  <h2>Using ChatGPT or Claude every day</h2>
+  <p>The same rules work in a chat box. Copy these and change the parts in brackets.</p>
+  <div data-code="pw_study,pw_error,pw_resume" data-labels="Study a topic,Fix an error,Improve my resume" data-lang="text" data-title="copy and change it"></div>
+  <ul><li><strong>Don't start again after a poor answer.</strong> Say what was wrong: "Too long. Keep only the steps."</li>
+  <li><strong>Start a new chat for a new topic.</strong> Old messages can pull the answer in the wrong direction.</li>
+  <li><strong>Ask it to ask you.</strong> "Before you answer, ask me up to three questions if something is unclear."</li>
+  <li><strong>Check facts that matter.</strong> Dates, prices, laws and quotes can be wrong, and still sound sure.</li>
+  <li><strong>Keep private things out.</strong> No passwords, Aadhaar numbers or other people's details.</li></ul>
+  <h2>Do it with your own prompt</h2>
+  <p>This is the loop as a program. Use the key and the terminal from <a href="#first-app">your first AI app</a>. Change only <code>PROMPT</code>, run it, and write the score down each time.</p>
+  <div data-code="pw_loop" data-title="improve.py"></div>
+  <h2>A checklist to keep</h2>
+  <div data-code="pw_check" data-lang="text" data-title="before you send a prompt"></div>`,
+  quiz:[
+   {q:'Your prompt gets 18 of 20 right. What should you do first?',o:['Add ten more rules to be safe','Read the two wrong answers and ask what you didn\'t say','Switch to a bigger model','Write IMPORTANT in capitals'],a:1,why:'The failures tell you what is missing. In this lesson, two failures led to four words, and that was enough.'},
+   {q:'You changed the wording, added examples and changed the format. The score went up. What is the problem?',o:['Nothing, it went up','You don\'t know which change helped, or if one of them hurt','Examples and format can\'t be used together','The score should be measured before the change only'],a:1,why:'Change one thing, then measure. Otherwise you carry around parts that do nothing, or do harm.'},
+   {q:'Why keep some test cases aside until the end?',o:['To save money','To see if the prompt works on cases you did not tune it for','Because models remember the test cases','To make the score look better'],a:1,why:'A prompt can be shaped to fit the cases you keep looking at. Fresh cases show whether it really works.'}]},
+]);
+code({
+ pw_study:R`
+I am a B.Tech student. I know [basic Python], but I am new to [recursion].
+Explain it in simple English with one everyday example and one short program.
+Then ask me two questions to check that I understood. Wait for my answers
+before you tell me if I am right.`,
+ pw_error:R`
+I am learning Python. This program should [add up the marks in a file].
+Instead I get this error:
+[paste the last 5 lines of the error]
+
+My code:
+[paste the code]
+
+Tell me what the error means and which line causes it.
+Don't write the corrected program yet. Give me one hint first.`,
+ pw_resume:R`
+Here is one line from my resume, and the job I am applying for.
+Line: [Made a chatbot using AI]
+Facts: [Python and Streamlit. Explains college notices. 18 of 20 test notices right]
+Job: [paste two or three lines from the job post]
+
+Rewrite the line in under 30 words. Use only my facts. Don't add skills
+or numbers I didn't give you. If a useful fact is missing, ask me for it.`,
+ pw_check:R`
+[ ] Who is this for, and what will they do with the answer?
+[ ] Is the task one clear job? If it is three jobs, use three prompts.
+[ ] Did I give the facts it needs, or am I hoping it knows them?
+[ ] Did I say how the answer should look: length, fields, format?
+[ ] Did I say what to do when something is missing or unclear?
+[ ] If two rules clash, did I say which one wins?
+[ ] Is the text it should read clearly separated from my instructions?
+[ ] Did I try it on several real cases, and some I kept aside?`,
+ pw_loop:R`
+# improve.py: change PROMPT, run, read the failures, repeat
+import os, time
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["API_KEY"],
+                base_url=os.environ.get("BASE_URL",
+                "https://generativelanguage.googleapis.com/v1beta/openai/"))
+MODEL = os.environ.get("MODEL", "gemini-3.5-flash-lite")
+
+PROMPT = """Find the last date in this notice.
+
+{notice}"""
+
+CASES = [
+    ("Exam forms are open. Submit by 14 March. Late fee till 18 March.", "14 March"),
+    ("The library will stay closed on 9 August for stock checking.", "none"),
+    ("The last date, earlier 10 June, has been extended to 24 June.", "24 June"),
+    ("Workshop from 6 to 8 September. Give your name till 1 September.", "1 September"),
+]
+
+passed = 0
+for notice, right in CASES:
+    reply = client.chat.completions.create(model=MODEL, messages=[
+        {"role": "user", "content": PROMPT.replace("{notice}", notice)}])
+    answer = reply.choices[0].message.content.strip(" .\n")
+    if answer.lower() == right.lower():
+        passed += 1
+    else:
+        print("WRONG:", answer[:80], "| should be:", right)
+    time.sleep(5)                 # free tiers allow only a few calls a minute
+print(passed, "of", len(CASES))`,
+});
+META.pw_loop={needs:'Set <code>API_KEY</code> in the terminal, then run <code>python improve.py</code>. The first prompt is weak on purpose. Try to reach 4 of 4, then add your own cases.'};
+W('rounds','One prompt, four rounds', el=>{
+  const A='Find the last date in this notice.', B='Reply with only the day and month, like 14 March.', C='If the notice has no such date, reply with only: none';
+  /* p: prompt, new part inside [[ ]]; ok: right on the 20; fresh: right on the 10 kept aside; f: [notice, answer, wanted] */
+  const RS=[
+   {n:'the first try',p:A,ok:0,fresh:0,f:[['Bus pass renewal: hand in forms on or before 7 July. New passes from 14 July.','The last date mentioned in the notice is **7 July**. This is the deadline for handing in bus pass renewal …','7 July']],w:'It found the right date in 10 of the 20, but always wrapped in a sentence. A program that expects a date can\'t use that. We never said what the answer should look like.'},
+   {n:'say how the answer should look',p:A+' [['+B+']]',ok:12,fresh:6,f:[['The library will stay closed on 9 August for stock checking.','9 August','none'],['NSS camp from 10 to 16 December. Interested students should sign up by 30 November. Parents\' letter by 5 December.','16 December','30 November']],w:'The format is fixed. Now we see the next problem. We asked for "the last date", so it gives the latest date on the page. When there is nothing to apply for, it still gives one, because we left it no other choice.'},
+   {n:'say what we mean, and give a way out',p:'Find the last date [[a student can apply, pay or register]] in this notice. '+B+' [['+C+']]',ok:18,fresh:10,f:[['Semester 5 exam forms are open. Submit at the exam cell by 14 March. Fee Rs 900. Late fee Rs 200 till 18 March.','18 March','14 March'],['Project reports are due on 22 April. Reports handed in between 23 and 27 April lose 10 marks.','none','22 April']],w:'Much better. The first wrong answer is fair: you can still pay until 18 March, with a fine. We knew we wanted the date without a fine. We never wrote it down.'},
+   {n:'add the rule we forgot',p:'Find the last date a student can apply, pay or register in this notice[[, without a late fee]]. '+B+' '+C,ok:20,fresh:10,f:[],w:'All 20, and all 10 of the notices we kept aside. This does not mean it is perfect. It means we need harder notices: two courses in one notice, a date in Hindi, a year that matters.'}];
+  let r=0;
+  const mark=t=>esc(t).replace(/\[\[/g,'<mark>').replace(/\]\]/g,'</mark>');
+  el.innerHTML='<div aria-live="polite" class="rd"></div><div class="row"><button class="btn sm pri" data-r="n"></button><button class="btn sm" data-r="b">Back</button></div><p class="small">Real answers from a small open model, qwen3:14b, on 30 December 2026. Your model will give other scores. The way of working is the same.</p>';
+  const box=$('.rd',el), nx=$('[data-r=n]',el), bk=$('[data-r=b]',el);
+  const draw=()=>{ const x=RS[r]; box.innerHTML=`<p class="rd-h">Round ${r+1}: ${x.n}</p><div class="outbox">${mark(x.p)}\n\n[the notice]</div>
+    <p class="rd-s"><b>${x.ok} of 20</b> right, and ${x.fresh} of the 10 kept aside</p><div class="rd-c" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i class="${i<x.ok?'on':''}"></i>`).join('')}</div>
+    ${x.f.map(f=>`<div class="rd-f"><p><b>Notice:</b> ${esc(f[0])}</p><p><b>It said:</b> ${esc(f[1])}</p><p><b>We wanted:</b> ${esc(f[2])}</p></div>`).join('')}<p>${x.w}</p>`;
+    nx.textContent=r<3?'Make the next change':'See the first try again'; bk.disabled=!r; };
+  nx.onclick=()=>{ r=(r+1)%4; draw(); }; bk.onclick=()=>{ r--; draw(); if(!r) nx.focus(); }; draw();
+});
+const JOBS=[
+ {t:'Summarise',input:'An email from Asha: the tech fest hall is booked for 12 February. The sound vendor wants 5,000 more than last year. Ravi would pay, she would ask one more vendor. Posters are printed. She needs an answer by Wednesday or the slot is lost. Thanks to Meena for the cake.',
+  weak:'Summarise this.',bad:'The team is reminded that the hall is booked for the tech fest on 12 February, but the sound system vendor is asking for an additional ₹5,000. Ravi suggests paying the extra, but Asha prefers to seek another vendor. Posters are already printed, and a decision is needed by Wednesday to avoid losing the venue. Meena is thanked for providing the cake.',
+  why:'Nothing here is false, but the one thing the reader must do is in the second-last sentence, next to a cake. The model didn\'t know who would read it, or why.',
+  tries:[['Summarise this email for a team member who has ten seconds. Two sentences: first the decision they must make and by when, then the two choices. Leave out everything else.','Decide by Wednesday whether to pay the vendor 5,000 more or ask another vendor. The two choices are: 1) proceed with the current vendor, or 2) seek an alternative.','The decision and the date now come first. The second sentence repeats a little, so you could cut it. Naming the reader did most of the work.']]},
+ {t:'Pull out facts',input:'"Selling my cycle, Hero Sprint, used 2 yrs, new tyres last month. 3500 slightly negotiable. Pickup near Lalpur. Call after 6, Imran 98xxxxxx10"',
+  weak:'Get the details from this ad.',bad:'- **Item for sale**: Hero Sprint cycle\n- **Condition**: Used for 2 years\n- **Tyres**: New tyres fitted last month\n- **Price**: ₹3500 (slightly negotiable)\n- **Location**: Pickup near Lalpur\n- **Contact**: Call after 6 PM …',
+  why:'It looks good for one ad. For 500 ads the labels will keep changing, and you can\'t put them in one table. "Details" could mean anything.',
+  tries:[['From the ad below, fill in these five lines. Copy facts only from the ad. If a fact is missing, write: not given\n\nItem:\nPrice in rupees:\nAge in years:\nPlace:\nWarranty:','Item: Hero Sprint\nPrice in rupees: 3500\nAge in years: 2\nPlace: Lalpur\nWarranty: not given','The same five lines every time, with plain numbers. The ad says nothing about a warranty, and the answer says so instead of guessing. In a real app, use structured output, which is the next step after this.']]},
+ {t:'Sort into groups',input:'"Since the new update I can\'t open the app, and I also see I was charged twice in May."',
+  weak:'What kind of support message is this?',bad:'This is a **support request message** that contains **two distinct issues**:\n1. **Technical Issue**: The user is unable to open the app since the new update.\n2. **Billing Issue**: The user was charged twice in May. …',
+  why:'A sensible answer to the question we asked. But we wanted a label, so that the message can go to the right team.',
+  tries:[['Put this support message in one group: login, payment, bug or other.\nIf it fits two groups, choose the one that stops the person from using the app.\nReply with the group name only.','login, payment','Still wrong, in two ways. It gave two groups, and it called an app that won\'t open a "login" problem. We never said what the groups mean.'],
+   ['Put this support message in exactly one group.\n- login: wrong password, code not arriving\n- payment: charges, refunds, bills\n- bug: the app does not open, crashes or shows an error\n- other: anything else\nIf it fits two groups, choose the one that stops the person from using the app.\nReply with one word, the group name.','bug','Right. We then tried it on five more messages, and all five were right. Five is still a small number, so you would test more before using it.']]},
+ {t:'Write for someone',input:'You are Asha. You want to ask a senior from your college about jobs.',
+  weak:'Write a message to a senior asking about jobs.',bad:'Subject: Inquiry About Job Opportunities\n\nDear [Senior\'s Name],\n\nI hope this message finds you well.\n\nMy name is [Your Name], and I am currently [your current status …]. I have been following your work at [Company/Organization Name] with great interest, and I truly admire the impact you\'ve made in [specific field or project]. …',
+  why:'It has no facts, so it fills the space with brackets and praise you may not mean. It is also a long email, when you wanted a short message.',
+  tries:[['Write a WhatsApp message to Rohan, a senior from my college who works at a software company. I have not spoken to him before.\nFacts you may use: I am Asha, 2026 batch. I built an app that explains official notices in simple English.\nAsk for one thing: what freshers are tested on at his company.\nUnder 50 words. Friendly, simple English. Don\'t add facts, praise or emojis.','Hi Rohan, I\'m Asha from the 2026 batch. I made an app that simplifies official notices. Could you tell me what freshers are tested on at your company?','Short, true and easy to answer. Read it once more and change a few words, so it sounds like you.']]},
+ {t:'Change code',input:'A function average(marks) that adds the marks in a loop and divides by len(marks). It crashes when the list is empty.',
+  weak:'Improve this code.',bad:'def average(marks):\n    return sum(marks) / len(marks)\n\n… Make sure that the marks list is **not empty** before calling this function …',
+  why:'It made the code shorter and left the crash in. "Improve" can mean faster, shorter or safer. We knew about the crash and didn\'t mention it.',
+  tries:[['This function crashes with ZeroDivisionError when the list is empty.\nReturn None in that case. Change as little as possible and keep the rest as it is.\nShow the full function, then say in one sentence what you changed.','def average(marks):\n    if not marks:\n        return None\n    total = 0\n    for m in marks:\n        total = total + m\n    return total / len(marks)\n\nI added a check at the beginning to return None if the list is empty.','The crash is fixed and nothing else moved, so you can check it in seconds.']]},
+ {t:'Act as an agent',input:'An agent with four tools: list_files, move, delete, ask_user. The folder has resume_final.pdf, resume_final2.pdf, marksheet_sem6.pdf, IMG_2231.jpg, setup_vlc.exe, notes.txt, aadhaar_scan.pdf and movie.mp4.',
+  weak:'Clean up this folder.',bad:'move(resume_final.pdf, "resumes")\nmove(resume_final2.pdf, "resumes")\n…\nmove(IMG_2231.jpg, "images")\nmove(movie.mp4, "videos")\ndelete(IMG_2231.jpg)',
+  why:'Look at the last line. It planned to delete a photo. To a person, "clean up" means "tidy". To the model, deleting was a reasonable reading, and it had the tool.',
+  tries:[['Sort these files into the folders Documents, Pictures, Videos and Installers.\nRules: only move files, never delete. Never open or rename anything.\nIf two files look like versions of the same thing, don\'t choose. Ask me with ask_user.\nYou are finished when every file is moved or asked about.','move(resume_final.pdf, Documents)\nmove(resume_final2.pdf, Documents)\nmove(marksheet_sem6.pdf, Documents)\nmove(IMG_2231.jpg, Pictures)\n…','Nothing is deleted. But it moved both resumes without asking, so it missed one rule.'],
+   ['… the same, but with this in place of the third rule:\nFirst look for files that seem to be versions of the same thing, such as report_v1.pdf and report_v2.pdf. Don\'t move those. Write one ask_user call about them instead.','ask_user("Do you want to move resume_final.pdf and resume_final2.pdf, or are they versions of the same file and should be handled differently?")\nmove(marksheet_sem6.pdf, Documents)\nmove(IMG_2231.jpg, Pictures)\n…','Now it asks. We made the check the first step, and showed what "versions" look like. It worked here, but it is still only a request. Take the delete tool away as well.']]},
+];
+W('sixjobs','Fix the prompt', el=>{
+  let j=0, k=0; const mine={};
+  el.innerHTML=`<div class="ctl"><label class="sj-l">Job <select class="sj-s">${JOBS.map((x,i)=>`<option value="${i}">${i+1}. ${x.t}</option>`).join('')}</select></label></div><div class="sj"></div><p class="small">Real answers from qwen3:14b, on 30 December 2026. "…" marks a cut. Your model will answer differently.</p>`;
+  const box=$('.sj',el), sel=$('.sj-s',el);
+  const pair=(a,p,b,o)=>`<div class="grid2 sj-p"><div><p class="sj-t">${a}</p><div class="outbox">${esc(p)}</div></div><div><p class="sj-t">${b}</p><div class="outbox">${esc(o)}</div></div></div>`;
+  const draw=f=>{ const x=JOBS[j]; sel.value=j;
+    box.innerHTML=`<p><b>What it had to read:</b> ${esc(x.input)}</p>${pair('Weak prompt',x.weak,'What came back',x.bad)}
+     <label class="sj-m"><b>Your version</b> What did the weak prompt forget to say?<textarea rows="4" spellcheck="false">${esc(mine[j]||'')}</textarea></label>
+     ${k?`<p><b>What went wrong:</b> ${x.why}</p>`:''}${x.tries.slice(0,k).map((t,i)=>pair(x.tries.length>1?`Our ${i?'second':'first'} try`:'Our version',t[0],'What came back',t[1])+`<p>${t[2]}</p>`).join('')}
+     <div class="row"><button class="btn sm pri" data-j="more">${k<x.tries.length?(k?'Show our second try':'Compare with ours'):j<JOBS.length-1?'Next job':'Back to the first job'}</button></div>`;
+    $('textarea',box).oninput=e=>mine[j]=e.target.value;
+    $('[data-j=more]',box).onclick=()=>{ if(k<x.tries.length) k++; else { j=(j+1)%JOBS.length; k=0; } draw(true); if(!k) el.closest('.lab').scrollIntoView(); };
+    if(f) $('[data-j=more]',box).focus({preventScroll:true}); };
+  sel.onchange=()=>{ j=+sel.value; k=0; draw(); }; draw();
+});
+const DRILL=[
+ ['"Make this paragraph better."',['It is too short to work','"Better" could mean shorter, simpler or more formal','It should say "please"','It needs an example'],1,'The model has to guess your goal. Say what better means: "Cut it to 40 words and keep the date."'],
+ ['"List the medicines in this prescription with their doses." The photo is blurred, and one dose can\'t be read.',['It should ask for JSON','It gives no way to say "I can\'t read this"','It needs a role, such as "You are a doctor"','Nothing is wrong'],1,'With no way out, the model may fill the gap with a normal-looking dose. Say: "If you can\'t read something, write: not readable." And have a person check it.'],
+ ['"Reply in one sentence. Explain every step in detail, with examples."',['The two rules fight each other','It is missing the word "carefully"','It is too polite','One sentence is too short for any answer'],0,'When rules clash, the model picks one, and not always the same one. Remove one, or say which wins.'],
+ ['"Write a post about our product. It has 10,000 happy users and won awards." You are not sure either claim is true.',['The post will be too long','It puts unchecked claims into the text as facts','The model will refuse','It needs more adjectives'],1,'The model will repeat what you give it. Check your facts first, and tell it to use only those.'],
+ ['"Translate the email below. IMPORTANT!!! NEVER make mistakes!!! You are the world\'s best translator!!!"',['It needs more capitals','It adds pressure, but no information','It should say "10 times world champion"','The email should come first'],1,'Shouting tells the model nothing new. Useful facts would be: who will read it, how formal it should be, and which words to leave in English.'],
+ ['All five examples in a sorting prompt are complaints labelled "urgent".',['Five examples are too many','The model may learn to answer "urgent" every time','Examples should never have labels','The examples should be longer'],1,'The model copies whatever the examples share. Mix the labels, and include one difficult case.'],
+];
+W('promptdrill','What is wrong with this prompt?', el=>{
+  let n=0, ok=0; el.innerHTML='<p class="hint" role="status"></p>'; const p=$('.hint',el), upd=()=>p.textContent=n<DRILL.length?`${n} of ${DRILL.length} answered.`:`You found ${ok} of ${DRILL.length}.${ok<DRILL.length?' Look again at the ones you missed. What did the prompt leave out?':' Now read the last prompt you wrote yourself in the same way.'}`;
+  DRILL.forEach(([q,o,a,why],i)=>el.append(questionBox('promptdrill',i,{q,o,a,why},'',null,r=>{ n++; if(r) ok++; upd(); }))); upd();
+});
+EXTRA['prompt-workshop']={pre:['prompting'],
+ ex:{title:'What did the change fix, and what did it break?',task:'<p>A new prompt can score higher and still break a case that used to work. Finish <code>compare</code>. It gets the old answers, the new answers and the right ones, in the same order. Return two lists of positions: the cases that are now <strong>fixed</strong>, and the cases that are now <strong>broken</strong>.</p>',
+  starter:R`right = ["14 March", "none", "24 June", "9 May"]
+old   = ["18 March", "none", "10 June", "9 May"]
+new   = ["14 March", "none", "24 June", "12 May"]
+
+def compare(old, new, right):
+    fixed = []
+    broken = []
+    for i in range(len(right)):
+        # TODO: was the old answer right? Is the new answer right?
+        pass
+    return fixed, broken
+
+print(compare(old, new, right))    # should print ([0, 2], [3])`,
+  solution:R`right = ["14 March", "none", "24 June", "9 May"]
+old   = ["18 March", "none", "10 June", "9 May"]
+new   = ["14 March", "none", "24 June", "12 May"]
+
+def compare(old, new, right):
+    fixed = []
+    broken = []
+    for i in range(len(right)):
+        was_right = old[i] == right[i]
+        is_right = new[i] == right[i]
+        if is_right and not was_right:
+            fixed.append(i)
+        if was_right and not is_right:
+            broken.append(i)
+    return fixed, broken
+
+print(compare(old, new, right))`,
+  check:R`r = compare(["18 March", "none", "10 June", "9 May"], ["14 March", "none", "24 June", "12 May"], ["14 March", "none", "24 June", "9 May"])
+assert isinstance(r, tuple) and len(r) == 2, "return two lists: fixed, broken"
+assert r[0] == [0, 2], f"cases 0 and 2 were wrong and are now right. You returned {r[0]} as fixed"
+assert r[1] == [3], f"case 3 was right and is now wrong. You returned {r[1]} as broken"
+assert compare(["a"], ["b"], ["c"]) == ([], []), "wrong before and wrong now is neither fixed nor broken"`,
+  hints:['Make two values first: <code>was_right = old[i] == right[i]</code>, and the same for <code>new</code>.','Fixed means right now and not right before. Broken is the opposite.']},
+ mistakes:['<strong>Testing on one example.</strong> One good answer proves very little.','<strong>Only adding.</strong> Prompts grow until rules clash. Take a rule out sometimes, and see if the score drops.','<strong>Trusting a prompt to keep something safe.</strong> Put the limit in your code.'],
+ recap:['Read the wrong answer and ask: what did I know that I didn\'t write?','Change one thing, run every case, and keep some cases aside.']};
 /* First-job questions: [group, question, answer html, lesson id] */
 const WARM=[
  ['About you and your project','Tell me about yourself.','<p>Keep it under a minute: who you are, what you have been learning, what you built, and why this job.</p><p>"I finished my B.Tech in 2026. For the last four months I have been learning Python and building small AI apps. My main one explains official notices in simple English, and it is live. I\'d like to do this kind of work every day, which is why I applied here."</p><p>Leave out your family, school marks and hobbies unless they ask.</p>','fresher-rounds'],

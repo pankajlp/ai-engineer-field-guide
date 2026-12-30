@@ -6,9 +6,9 @@ An interactive course on building with large language models, in one HTML file.
 
 ## What's inside
 
-- **54 lessons in 14 tracks**: Python, SQL and Git from zero, foundations, how LLMs work, LLM APIs, reasoning models, images and PDFs, RAG, LangChain and LangGraph, agents, MCP, fine-tuning, evals, production and safety
+- **55 lessons in 14 tracks**: Python, SQL and Git from zero, foundations, how LLMs work, LLM APIs, reasoning models, images and PDFs, RAG, LangChain and LangGraph, agents, MCP, fine-tuning, evals, production and safety
 - **A plain-words introduction** to every lesson, plus common mistakes and a short recap
-- **40 coding exercises** that run real Python in the browser and check your answer, with hints and solutions
+- **41 coding exercises** that run real Python in the browser and check your answer, with hints and solutions
 - **Interactive labs and diagrams** for the ideas that are easier to see than to read
 - **Quizzes with spaced review**: questions come back after 1, 3, 7 and 21 days
 - **Interview practice**: 18 questions with 91 follow-ups, each answered in depth with derivations, estimates and tested code
